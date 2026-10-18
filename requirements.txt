@@ -1,0 +1,7 @@
+openai>=3.35
+pandas
+openpyxl
+python-docx
+scikit-learn
+numpy
+rapidfuzz

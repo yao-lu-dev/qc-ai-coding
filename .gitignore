@@ -1,0 +1,14 @@
+# Raw study data never goes into the repo (transcripts, MAXQDA exports, derived segment text)
+data/
+transcripts/
+*.docx
+*.xlsx
+*.pdf
+# API response cache and per-item run outputs (contain consensus codes); backed up separately
+cache/
+runs/
+# local secrets
+.env
+*.key
+__pycache__/
+.DS_Store
