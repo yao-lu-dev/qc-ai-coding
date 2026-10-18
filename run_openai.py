@@ -72,8 +72,8 @@ def call(client, req, run_idx, lock=None):
     path = os.path.join(CACHE, key + ".json")
     if os.path.exists(path):
         return json.load(open(path)), True
-    delay = 2.0
-    for attempt in range(8):
+    delay, last = 2.0, None
+    for attempt in range(20):
         try:
             r = client.responses.create(**body)
             d = r.model_dump()
@@ -85,11 +85,14 @@ def call(client, req, run_idx, lock=None):
             return out, False
         except Exception as e:  # rate limits / transient errors
             msg = str(e)
+            last = f"{type(e).__name__}: {msg[:300]}"
+            if "insufficient_quota" in msg:
+                raise RuntimeError("OpenAI account out of credit (insufficient_quota): " + msg[:300])
             if any(s in msg for s in ("400", "invalid_request", "401", "403", "404")) and "rate" not in msg.lower():
                 raise
             time.sleep(delay)
             delay = min(delay * 2, 60)
-    raise RuntimeError("too many retries")
+    raise RuntimeError("too many retries; last error: " + str(last))
 
 
 def parse(text, side):
