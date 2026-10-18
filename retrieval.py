@@ -25,3 +25,21 @@ class TfidfRetriever:
         sims = (self.X @ q.T).toarray().ravel()
         idx = np.argsort(-sims, kind="stable")[:k]
         return [self.pool[i] for i in idx]
+
+
+class EmbRetriever:
+    """Cosine kNN over precomputed open-weight embeddings (embed.py -> data/emb/<slug>_<side>.npz)."""
+
+    def __init__(self, pool, slug, side):
+        z = np.load(f"data/emb/{slug}_{side}.npz")
+        self.name = slug
+        idx = {u: i for i, u in enumerate(z["uids"])}
+        self.Xall, self.idx = z["X"], idx
+        self.pool = pool
+        self.X = self.Xall[[idx[u["uid"]] for u in pool]]
+
+    def topk(self, u, k):
+        q = self.Xall[self.idx[u["uid"]]]
+        sims = self.X @ q
+        order = np.argsort(-sims, kind="stable")[:k]
+        return [self.pool[i] for i in order]

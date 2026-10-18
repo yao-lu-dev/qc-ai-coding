@@ -121,7 +121,7 @@ def main():
     ap.add_argument("--model", default="gpt-6.1-sol")
     ap.add_argument("--effort", default="low")
     ap.add_argument("--k", type=int, default=8)
-    ap.add_argument("--retriever", default="tfidf", choices=["tfidf"])  # + Phase 2 open-weight embedding
+    ap.add_argument("--retriever", default="tfidf", choices=["tfidf", "qwen3-emb-0.6b"])
     ap.add_argument("--run", type=int, default=0)
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--workers", type=int, default=16)
@@ -142,8 +142,12 @@ def main():
     codes = cb.code_table(a.side)
     retr = None
     if a.cond == "knn":
-        from retrieval import TfidfRetriever
-        retr = TfidfRetriever(pool)
+        if a.retriever == "tfidf":
+            from retrieval import TfidfRetriever
+            retr = TfidfRetriever(pool)
+        else:
+            from retrieval import EmbRetriever
+            retr = EmbRetriever(pool, a.retriever, a.side)
 
     cond_name = a.cond + (f"-k{a.k}-{a.retriever}" if a.cond == "knn" else "")
     name = f"{a.side}__{a.split.replace(':', '')}__{cond_name}__{a.model}__{a.effort}__r{a.run}{a.tag}"
