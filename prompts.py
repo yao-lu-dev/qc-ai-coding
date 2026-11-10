@@ -7,7 +7,7 @@ segment) goes in the user message after it.
 import json, os
 import codebook as cb
 
-PROMPT_VERSION = "levelA-v0-pilot"
+PROMPT_VERSION = "levelA-v1-frozen-2026-11-10"
 
 STUDY = (
     "The interviews come from a psychology study of Chinese immigrant families in the United States. "

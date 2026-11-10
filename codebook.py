@@ -13,9 +13,10 @@ src values
 All non-`codebook` definitions are PILOT v0 and must be confirmed in the codebook finalisation
 step before prompts are frozen.
 """
+import os
 import re
 
-CODEBOOK_VERSION = "v0-pilot-2026-10-18"
+CODEBOOK_VERSION = "v1-approved-2026-11-02"
 
 
 def norm(s: str) -> str:
@@ -434,7 +435,23 @@ FIXES = {
     },
 }
 
-CODES = {"child": CHILD_CODES, "parent": PARENT_CODES}
+# v0 (pilot, 2026-10-18): the hand-typed tables above. Kept for reproducing the v0 runs (runs_v0/).
+CODES_V0 = {"child": CHILD_CODES, "parent": PARENT_CODES}
+
+
+def _load_v1():
+    """Codebook V1 as approved by Shaobing Su (2026-11-02): definitions verbatim from the V1 docx
+    (tools/extract_codebook_v1.py -> codebook_v1.json). Emerging codes are marked src='v1-added'."""
+    import json, os
+    p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "codebook_v1.json")
+    v = json.load(open(p))
+    return {side: [(c["id"], c["category"], c["name"], c["definition"], "v1-added" if c["added_in_v1"] else "codebook")
+                   for c in v[side]] for side in ("child", "parent")}
+
+
+CODES = CODES_V0 if os.environ.get("QC_CODEBOOK") == "v0" else _load_v1()
+if os.environ.get("QC_CODEBOOK") == "v0":
+    CODEBOOK_VERSION = "v0-pilot-2026-10-18"
 XWALK = {"child": CHILD_XWALK, "parent": PARENT_XWALK}
 
 
@@ -455,6 +472,7 @@ def map_code(side, maxqda_code):
 
 def _selfcheck():
     for side, n in (("child", 76), ("parent", 89)):
+        assert set(code_ids(side)) == {c[0] for c in CODES_V0[side]}, side
         ids = code_ids(side)
         assert len(ids) == n == len(set(ids)), (side, len(ids), len(set(ids)))
         targets = set(XWALK[side].values()) - {"DROP"}

@@ -1,0 +1,1167 @@
+{
+ "version": "v1",
+ "approved": "Shaobing Su, email 2026-11-02 ('The updated code books look great!')",
+ "sources": {
+  "child": "Child Qualitative codebook (primary) V1.docx",
+  "parent": "Parent Qualitative codebook (primary) V1.docx"
+ },
+ "child": [
+  {
+   "id": "1.1",
+   "category": "1. Current School Experiences",
+   "name": "Positive experience",
+   "definition": "Positive experiences in general and at specific contexts (classroom, after school program) with specific people (e.g., teachers, peers, coaches) at current school",
+   "added_in_v1": false
+  },
+  {
+   "id": "1.2",
+   "category": "1. Current School Experiences",
+   "name": "Negative/challenging experience",
+   "definition": "Negative/challenging/unsatisfied experiences (e.g., stress, pressure, discrimination, racism etc.) in general and at specific contexts (classroom, afterschool program) with specific people (e.g., teachers, peers, coaches) at current school",
+   "added_in_v1": false
+  },
+  {
+   "id": "1.3",
+   "category": "1. Current School Experiences",
+   "name": "Teacher/coach interaction/support",
+   "definition": "Interaction with teachers, perception of teachers, and teacher support at current school",
+   "added_in_v1": false
+  },
+  {
+   "id": "1.4",
+   "category": "1. Current School Experiences",
+   "name": "Peers/classmates interaction/support",
+   "definition": "Interaction with peers/classmates, perception of peers/classmates, and support received from peers at current school",
+   "added_in_v1": false
+  },
+  {
+   "id": "1.5",
+   "category": "1. Current School Experiences",
+   "name": "Other support",
+   "definition": "Support received from other individuals (e.g., parents, relatives, or other people) on current school work",
+   "added_in_v1": false
+  },
+  {
+   "id": "1.6",
+   "category": "1. Current School Experiences",
+   "name": "Programs, activities, and workload",
+   "definition": "Workload, activities, programs at current school",
+   "added_in_v1": false
+  },
+  {
+   "id": "1.7",
+   "category": "1. Current School Experiences",
+   "name": "Coping/problem solving",
+   "definition": "Using strategies or techniques to address challenges/risks experienced at current school",
+   "added_in_v1": false
+  },
+  {
+   "id": "1.8",
+   "category": "1. Current School Experiences",
+   "name": "Expected changes/ improvement",
+   "definition": "Changes/improvement expected to see at current school",
+   "added_in_v1": false
+  },
+  {
+   "id": "1.9",
+   "category": "1. Current School Experiences",
+   "name": "Actions/strategies for improvement",
+   "definition": "Actions and strategies that may bring in changes and improvement to the school",
+   "added_in_v1": false
+  },
+  {
+   "id": "2.1",
+   "category": "2. Past school experiences",
+   "name": "Positive experience",
+   "definition": "Positive experiences in general and at specific contexts (classroom, afterschool program) with specific people (e.g., teachers, peers, coaches) at elementary school",
+   "added_in_v1": false
+  },
+  {
+   "id": "2.2",
+   "category": "2. Past school experiences",
+   "name": "Negative/challenging experience",
+   "definition": "Negative/challenging/unsatisfied experiences (e.g., stress, pressure, discrimination, racism etc.) in general and at specific contexts (classroom, afterschool program) with specific people (e.g., teachers, peers, coaches) at elementary school",
+   "added_in_v1": false
+  },
+  {
+   "id": "2.3",
+   "category": "2. Past school experiences",
+   "name": "Teacher/coach interaction/support",
+   "definition": "Interaction with teachers, perception of teachers, and teacher support at elementary school",
+   "added_in_v1": false
+  },
+  {
+   "id": "2.4",
+   "category": "2. Past school experiences",
+   "name": "Peers/classmates interaction/support",
+   "definition": "Interaction with peers/classmates, perception of peers/classmates, and support received from peers at elementary school",
+   "added_in_v1": false
+  },
+  {
+   "id": "2.5a",
+   "category": "2. Past school experiences",
+   "name": "Other support",
+   "definition": "Support received from other individuals (e.g., parents, relatives, or other people) on school work at elementary school",
+   "added_in_v1": false
+  },
+  {
+   "id": "2.5b",
+   "category": "2. Past school experiences",
+   "name": "Programs, activities, and workload",
+   "definition": "Workload, activities, programs at elementary school",
+   "added_in_v1": false
+  },
+  {
+   "id": "2.6",
+   "category": "2. Past school experiences",
+   "name": "Coping/problem solving",
+   "definition": "Using strategies or techniques to address challenges/risks experienced at elementary school",
+   "added_in_v1": false
+  },
+  {
+   "id": "3.1",
+   "category": "3. Peer connection",
+   "name": "number of peers/friends",
+   "definition": "Number of friends",
+   "added_in_v1": false
+  },
+  {
+   "id": "3.2",
+   "category": "3. Peer connection",
+   "name": "peer relationship",
+   "definition": "Descriptions about friends and friendship",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.1",
+   "category": "4. Separation experiences",
+   "name": "Awareness/knew",
+   "definition": "Being aware of parent-child separation",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.2",
+   "category": "4. Separation experiences",
+   "name": "Reasons for separation",
+   "definition": "Understanding reasons for separation",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.3",
+   "category": "4. Separation experiences",
+   "name": "Substitute caregivers",
+   "definition": "Demographics about the substitute caregivers",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.4",
+   "category": "4. Separation experiences",
+   "name": "Interaction with other kids",
+   "definition": "Interaction with other kids (e.g., cousins, siblings) during separation",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.5",
+   "category": "4. Separation experiences",
+   "name": "Positive experiences",
+   "definition": "Positive experiences during separation, including good living experiences in the extended family, positive relationship with family members in the household, and other positive experiences.",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.6",
+   "category": "4. Separation experiences",
+   "name": "Negative experiences",
+   "definition": "Negative experiences during separation, including bad living experiences in the extended family, challenging relationship with family members in the household, and other negative experiences.",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.7",
+   "category": "4. Separation experiences",
+   "name": "Parent-child interaction",
+   "definition": "Interaction with biological parents during separation, including frequency of contact, means of contact, and length of visits etc.",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.10",
+   "category": "4. Separation experiences",
+   "name": "Unstable care",
+   "definition": "Switching caregivers frequently during separation (e.g., moving between grandparents of both parental sides, changing nannies)",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.11",
+   "category": "4. Separation experiences",
+   "name": "Schools",
+   "definition": "School experiences in China",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.12",
+   "category": "4. Separation experiences",
+   "name": "Perspectives about separation",
+   "definition": "Child's perception of separation, including the influence of separation and positive aspects of separation",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.13",
+   "category": "4. Separation experiences",
+   "name": "Advice for separated children",
+   "definition": "Advice for separated-reunited children who just returned to the US",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.14",
+   "category": "4. Separation experiences",
+   "name": "Advice for separated parents",
+   "definition": "Advice for separated-reunited parents",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.15",
+   "category": "4. Separation experiences",
+   "name": "Age / duration of separation",
+   "definition": "The child's age when separated from the biological parents (sent to China) and/or how long the separation lasted.",
+   "added_in_v1": true
+  },
+  {
+   "id": "5.1",
+   "category": "5. Reunification experiences",
+   "name": "Family reunification",
+   "definition": "Family reunification experiences in the family and with other family members in general",
+   "added_in_v1": false
+  },
+  {
+   "id": "5.2",
+   "category": "5. Reunification experiences",
+   "name": "Other reunification challenges",
+   "definition": "Other challenges upon reunification such as language, interpersonal relationship, and adaptation other than challenges in the family",
+   "added_in_v1": false
+  },
+  {
+   "id": "5.3",
+   "category": "5. Reunification experiences",
+   "name": "Positive experiences at reunification",
+   "definition": "Positive experiences when the child returned to the US and began living with the biological parents (e.g., feeling welcomed, adapting easily).",
+   "added_in_v1": true
+  },
+  {
+   "id": "5.4",
+   "category": "5. Reunification experiences",
+   "name": "Negative experiences at reunification",
+   "definition": "Negative or difficult experiences when the child returned to the US and began living with the biological parents (e.g., missing the caregivers in China, feeling the parents were strangers, strict or harsh treatment).",
+   "added_in_v1": true
+  },
+  {
+   "id": "5.5",
+   "category": "5. Reunification experiences",
+   "name": "Coping at reunification",
+   "definition": "Strategies the child used to cope with challenges after returning to the US and reuniting with the biological parents.",
+   "added_in_v1": true
+  },
+  {
+   "id": "6.1",
+   "category": "6. Current family experience",
+   "name": "General family experience",
+   "definition": "General experiences in the family,",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.2",
+   "category": "6. Current family experience",
+   "name": "Parenting",
+   "definition": "Biological parents' parenting style",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.3",
+   "category": "6. Current family experience",
+   "name": "Parents availability/engagement",
+   "definition": "Parents' daily schedules, workload, and availability to the child and engagement in parenting",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.4",
+   "category": "6. Current family experience",
+   "name": "Relationship with mother",
+   "definition": "Interaction and relationship with mother, including positive and negative experiences",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.5",
+   "category": "6. Current family experience",
+   "name": "Closeness with mother",
+   "definition": "Moments when the child feels close to mom.",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.6",
+   "category": "6. Current family experience",
+   "name": "less warmth/conflicts with mother",
+   "definition": "Moments when the child has a difficult relationship with mom.",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.7",
+   "category": "6. Current family experience",
+   "name": "Relationship with father",
+   "definition": "Interaction and relationship with father, including positive and negative experiences",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.8",
+   "category": "6. Current family experience",
+   "name": "Closeness with father",
+   "definition": "Moments when the child feels close to dad.",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.9",
+   "category": "6. Current family experience",
+   "name": "less warm/conflicts with father",
+   "definition": "Moments when the child has difficult relationship with dad.",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.10",
+   "category": "6. Current family experience",
+   "name": "Parental marital relationship",
+   "definition": "Perceived relationships between parents",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.11",
+   "category": "6. Current family experience",
+   "name": "Relationship with Siblings",
+   "definition": "Interaction and relationship with siblings, including positive and negative experiences",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.12",
+   "category": "6. Current family experience",
+   "name": "Siblings' relationship with parents",
+   "definition": "Relationship between siblings and parents",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.13",
+   "category": "6. Current family experience",
+   "name": "Challenges in family",
+   "definition": "Challenges/difficulties/stress facing by the family",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.14",
+   "category": "6. Current family experience",
+   "name": "Coping strategies",
+   "definition": "Strategies or techniques used to address challenges/risks experienced in the family",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.15",
+   "category": "6. Current family experience",
+   "name": "Support/resources",
+   "definition": "Resources/support/protective factors for overcoming challenges",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.16",
+   "category": "6. Current family experience",
+   "name": "Expected changes/ improvement",
+   "definition": "Changes/improvement expected to see in the family",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.17",
+   "category": "6. Current family experience",
+   "name": "Interaction focus",
+   "definition": "What the child's interactions with the parents mainly revolve around (e.g., schoolwork and grades, daily routines, leisure).",
+   "added_in_v1": true
+  },
+  {
+   "id": "6.18",
+   "category": "6. Current family experience",
+   "name": "Educational expectations",
+   "definition": "The parents' expectations for the child's education and academic achievement, as perceived by the child (e.g., grades, college).",
+   "added_in_v1": true
+  },
+  {
+   "id": "7.1",
+   "category": "7. Immigrant Community",
+   "name": "General perspectives",
+   "definition": "General perspective about the Chinese immigrant community",
+   "added_in_v1": false
+  },
+  {
+   "id": "7.2",
+   "category": "7. Immigrant Community",
+   "name": "Community engagement",
+   "definition": "Engaging in community activities, including cultural events and community services.",
+   "added_in_v1": false
+  },
+  {
+   "id": "7.3",
+   "category": "7. Immigrant Community",
+   "name": "Feelings about engagement",
+   "definition": "Feelings about being part in community activities and interactions with community members.",
+   "added_in_v1": false
+  },
+  {
+   "id": "7.4",
+   "category": "7. Immigrant Community",
+   "name": "Expected changes/improvement",
+   "definition": "Changes/improvement expected to see in the Chinese immigrant community",
+   "added_in_v1": false
+  },
+  {
+   "id": "8",
+   "category": "8. Neighborhood experience",
+   "name": "Neighborhood experience",
+   "definition": "Experiences in the neighborhood, including engaging in community activities and interactions with neighbors.",
+   "added_in_v1": false
+  },
+  {
+   "id": "9.1",
+   "category": "9. Child mental health",
+   "name": "Mental health status",
+   "definition": "Self-perceived mental health status",
+   "added_in_v1": false
+  },
+  {
+   "id": "9.2",
+   "category": "9. Child mental health",
+   "name": "Relaxed experiences",
+   "definition": "Happy and relaxed experiences",
+   "added_in_v1": false
+  },
+  {
+   "id": "9.3",
+   "category": "9. Child mental health",
+   "name": "Stressed experiences",
+   "definition": "Stressed or upset experiences",
+   "added_in_v1": false
+  },
+  {
+   "id": "9.4",
+   "category": "9. Child mental health",
+   "name": "Coping strategies",
+   "definition": "Strategies or methods used to cope with mental stress",
+   "added_in_v1": false
+  },
+  {
+   "id": "9.5",
+   "category": "9. Child mental health",
+   "name": "Family support",
+   "definition": "Resources/support from the family for the child to overcome mental stress",
+   "added_in_v1": false
+  },
+  {
+   "id": "9.6",
+   "category": "9. Child mental health",
+   "name": "Other support",
+   "definition": "Resources/support from the contexts or individuals for the child to overcome mental stress",
+   "added_in_v1": false
+  },
+  {
+   "id": "9.7",
+   "category": "9. Child mental health",
+   "name": "helpfulness of support",
+   "definition": "Perception about helpfulness of support received",
+   "added_in_v1": false
+  },
+  {
+   "id": "9.8",
+   "category": "9. Child mental health",
+   "name": "Sleep",
+   "definition": "Average time of daily sleep and quality of sleep",
+   "added_in_v1": false
+  },
+  {
+   "id": "9.9",
+   "category": "9. Child mental health",
+   "name": "Support needed for mental health",
+   "definition": "Support or resources needed to improve mental health",
+   "added_in_v1": false
+  },
+  {
+   "id": "10.1",
+   "category": "10. Future Orientation",
+   "name": "Future goals",
+   "definition": "Goals to pursue in the future",
+   "added_in_v1": false
+  },
+  {
+   "id": "10.2",
+   "category": "10. Future Orientation",
+   "name": "Confidence in achieving goals",
+   "definition": "Child's confidence in achieving the goals in the future",
+   "added_in_v1": false
+  },
+  {
+   "id": "10.3",
+   "category": "10. Future Orientation",
+   "name": "Needed support",
+   "definition": "Support needed to pursue goals",
+   "added_in_v1": false
+  },
+  {
+   "id": "11.1",
+   "category": "11. FSI program",
+   "name": "Advices for FSI",
+   "definition": "Providing advices for knowledge, skills, and activities to involve in the FSI",
+   "added_in_v1": false
+  },
+  {
+   "id": "11.2",
+   "category": "11. FSI program",
+   "name": "Attracting families",
+   "definition": "Advice on how to make the program attractive to Chinese immigrant families",
+   "added_in_v1": false
+  },
+  {
+   "id": "12",
+   "category": "12. Self Evaluation",
+   "name": "Self Evaluation",
+   "definition": "Children's description of themselves",
+   "added_in_v1": false
+  },
+  {
+   "id": "13",
+   "category": "13. Other Evaluation",
+   "name": "Other Evaluation",
+   "definition": "Friends' description about the child participant",
+   "added_in_v1": false
+  },
+  {
+   "id": "14",
+   "category": "14. Parent Evaluation",
+   "name": "Parent Evaluation",
+   "definition": "How the child thinks the parents would describe him or her (e.g., \"How would your parents describe you?\").",
+   "added_in_v1": true
+  }
+ ],
+ "parent": [
+  {
+   "id": "W1.1",
+   "category": "1.Work/employment",
+   "name": "Jobs",
+   "definition": "Work that the parent does for living.",
+   "added_in_v1": false
+  },
+  {
+   "id": "W1.2",
+   "category": "1.Work/employment",
+   "name": "Feelings about the work",
+   "definition": "The parent's feelings about the work, including positive and/or negative feelings.",
+   "added_in_v1": false
+  },
+  {
+   "id": "W1.3",
+   "category": "1.Work/employment",
+   "name": "Challenges",
+   "definition": "Challenges or difficulties the parent experienced at work",
+   "added_in_v1": false
+  },
+  {
+   "id": "W1.4",
+   "category": "1.Work/employment",
+   "name": "Support for challenges",
+   "definition": "Support that the parent received to handle challenges",
+   "added_in_v1": false
+  },
+  {
+   "id": "W1.5",
+   "category": "1.Work/employment",
+   "name": "Expected changes",
+   "definition": "Changes that the parent expected to see in their work/business",
+   "added_in_v1": false
+  },
+  {
+   "id": "CF2.1",
+   "category": "2.Current family",
+   "name": "Mother engagement",
+   "definition": "Mother's engagement in the family, including spending time with the family and kids' activities.",
+   "added_in_v1": false
+  },
+  {
+   "id": "CF2.2",
+   "category": "2.Current family",
+   "name": "Mother-child relationship",
+   "definition": "Mother's relationship with the indexed child",
+   "added_in_v1": false
+  },
+  {
+   "id": "CF2.3",
+   "category": "2.Current family",
+   "name": "Mother-child conflicts",
+   "definition": "Difficulties in the relationship between mother and the child",
+   "added_in_v1": false
+  },
+  {
+   "id": "CF2.4",
+   "category": "2.Current family",
+   "name": "coping with mother-child conflicts",
+   "definition": "Coping with conflicts between mother and the indexed child",
+   "added_in_v1": false
+  },
+  {
+   "id": "CF2.5a",
+   "category": "2.Current family",
+   "name": "Father-child relationship",
+   "definition": "Father's relationship with the indexed child",
+   "added_in_v1": false
+  },
+  {
+   "id": "CF2.5b",
+   "category": "2.Current family",
+   "name": "Father engagement",
+   "definition": "Father's engagement in parenting and child's school activities",
+   "added_in_v1": false
+  },
+  {
+   "id": "CF2.6",
+   "category": "2.Current family",
+   "name": "Parents' efforts on improving family functioning",
+   "definition": "Parents make efforts on improving family functioning (e.g., scheduling family time, spending more time with the child)",
+   "added_in_v1": false
+  },
+  {
+   "id": "CF2.7",
+   "category": "2.Current family",
+   "name": "Effectiveness of efforts",
+   "definition": "Effectiveness of efforts that parents made to improve family functioning",
+   "added_in_v1": false
+  },
+  {
+   "id": "CF2.8",
+   "category": "2.Current family",
+   "name": "Perception of family relationship",
+   "definition": "Parent's perception of current family relationship",
+   "added_in_v1": false
+  },
+  {
+   "id": "CF2.9",
+   "category": "2.Current family",
+   "name": "Expected changes in family",
+   "definition": "Changes (e.g., improved financial situation and relationship) that the parent expects to see in the family",
+   "added_in_v1": false
+  },
+  {
+   "id": "CF2.4b",
+   "category": "2.Current family",
+   "name": "Coping with father-child conflicts",
+   "definition": "How the parents or the child cope with conflicts between the father and the indexed child (counterpart of 2.4 for the father).",
+   "added_in_v1": true
+  },
+  {
+   "id": "CF2.5c",
+   "category": "2.Current family",
+   "name": "Father-child conflicts",
+   "definition": "Difficulties or conflicts in the relationship between the father and the indexed child (counterpart of 2.3 for the father).",
+   "added_in_v1": true
+  },
+  {
+   "id": "CF2.10",
+   "category": "2.Current family",
+   "name": "Interaction focus",
+   "definition": "What the parent's interactions with the indexed child mainly revolve around (e.g., schoolwork and grades, daily routines, leisure activities).",
+   "added_in_v1": true
+  },
+  {
+   "id": "CF2.11",
+   "category": "2.Current family",
+   "name": "Educational expectations",
+   "definition": "The parents' expectations, hopes or worries about the child's education and academic performance (e.g., grades, test scores, college).",
+   "added_in_v1": true
+  },
+  {
+   "id": "CF2.12",
+   "category": "2.Current family",
+   "name": "Support needed",
+   "definition": "Support or resources the family currently needs but does not have (e.g., parenting resources, community or parent-child activities).",
+   "added_in_v1": true
+  },
+  {
+   "id": "S3.1",
+   "category": "3. Separation",
+   "name": "Number of satellite babies",
+   "definition": "The number of satellite babies in the family",
+   "added_in_v1": false
+  },
+  {
+   "id": "S3.2",
+   "category": "3. Separation",
+   "name": "Reasons for separation",
+   "definition": "Reasons for parents to send the baby back to China for rearing",
+   "added_in_v1": false
+  },
+  {
+   "id": "S3.3",
+   "category": "3. Separation",
+   "name": "Accompanies",
+   "definition": "Other US accompanies (e.g., siblings) with the child during separation",
+   "added_in_v1": false
+  },
+  {
+   "id": "S3.4",
+   "category": "3. Separation",
+   "name": "Age at separation",
+   "definition": "Child's age at separation",
+   "added_in_v1": false
+  },
+  {
+   "id": "S3.5",
+   "category": "3. Separation",
+   "name": "Parental feelings",
+   "definition": "Parents' feelings (e.g., regret, upset, depressed, resigned) about sending the child back to China.",
+   "added_in_v1": false
+  },
+  {
+   "id": "S3.6",
+   "category": "3. Separation",
+   "name": "Child's early life",
+   "definition": "Child's life in China",
+   "added_in_v1": false
+  },
+  {
+   "id": "S3.7a",
+   "category": "3. Separation",
+   "name": "Child's relationship with substitute caregivers",
+   "definition": "Child's relationship with substitute caregivers in China",
+   "added_in_v1": false
+  },
+  {
+   "id": "S3.7b",
+   "category": "3. Separation",
+   "name": "Substitute caregivers",
+   "definition": "Demographics about the substitute caregivers",
+   "added_in_v1": false
+  },
+  {
+   "id": "S3.8",
+   "category": "3. Separation",
+   "name": "Living environment",
+   "definition": "Child's living environment in China",
+   "added_in_v1": false
+  },
+  {
+   "id": "S3.9",
+   "category": "3. Separation",
+   "name": "Child's feelings",
+   "definition": "Child's feelings about separating from parents.",
+   "added_in_v1": false
+  },
+  {
+   "id": "S3.10",
+   "category": "3. Separation",
+   "name": "School in China",
+   "definition": "Child's school experiences in China",
+   "added_in_v1": false
+  },
+  {
+   "id": "S3.11",
+   "category": "3. Separation",
+   "name": "Contact",
+   "definition": "Means by which the parents used to contact the child",
+   "added_in_v1": false
+  },
+  {
+   "id": "S3.12",
+   "category": "3. Separation",
+   "name": "Parent-child interaction",
+   "definition": "Parents' interaction with the child during separation",
+   "added_in_v1": false
+  },
+  {
+   "id": "S3.14",
+   "category": "3. Separation",
+   "name": "Perceived impact of separation",
+   "definition": "Parents' perception of the impact of separation",
+   "added_in_v1": false
+  },
+  {
+   "id": "S3.15",
+   "category": "3. Separation",
+   "name": "Adult who accompanied the child to China",
+   "definition": "Who took the child to China at the start of the separation and how, including whether that adult stayed with the child in China for a while.",
+   "added_in_v1": true
+  },
+  {
+   "id": "S3.16",
+   "category": "3. Separation",
+   "name": "Resources / support during separation",
+   "definition": "Help, advice or resources the parents received (or did not receive) about the separation or the child's care while the child was in China.",
+   "added_in_v1": true
+  },
+  {
+   "id": "R4.1",
+   "category": "4. Reunification",
+   "name": "Age at reunification",
+   "definition": "Child's age at reunification",
+   "added_in_v1": false
+  },
+  {
+   "id": "R4.2",
+   "category": "4. Reunification",
+   "name": "Reasons for reunification",
+   "definition": "Reasons for parents to bring the baby back to the US",
+   "added_in_v1": false
+  },
+  {
+   "id": "R4.3",
+   "category": "4. Reunification",
+   "name": "Child's return",
+   "definition": "Who brought the child back to the US and how",
+   "added_in_v1": false
+  },
+  {
+   "id": "R4.4",
+   "category": "4. Reunification",
+   "name": "Substitute caregivers as accompanies",
+   "definition": "Substitute caregivers came to the US with the child at reunification",
+   "added_in_v1": false
+  },
+  {
+   "id": "R4.6",
+   "category": "4. Reunification",
+   "name": "Parents spending time with the child",
+   "definition": "Parents spent some time with the child in China before bringing the child back to the US",
+   "added_in_v1": false
+  },
+  {
+   "id": "R4.7",
+   "category": "4. Reunification",
+   "name": "Parental engagement following reunification",
+   "definition": "Parents' engagement in family and parenting following reunification",
+   "added_in_v1": false
+  },
+  {
+   "id": "R4.8",
+   "category": "4. Reunification",
+   "name": "Parents' feelings about family engagement",
+   "definition": "Parents' feelings about their engagement in parenting at the beginning of reunification",
+   "added_in_v1": false
+  },
+  {
+   "id": "R4.9",
+   "category": "4. Reunification",
+   "name": "Child's reactions at reunification",
+   "definition": "Child's reactions (i.e., social emotional and behavioral performance) at the beginning of reunification",
+   "added_in_v1": false
+  },
+  {
+   "id": "R4.10",
+   "category": "4. Reunification",
+   "name": "US substitute caregivers",
+   "definition": "Substitute caregivers in the US at the beginning of reunification",
+   "added_in_v1": false
+  },
+  {
+   "id": "R4.11",
+   "category": "4. Reunification",
+   "name": "Child's challenges",
+   "definition": "Challenges with the child following reunification",
+   "added_in_v1": false
+  },
+  {
+   "id": "R4.12",
+   "category": "4. Reunification",
+   "name": "Child's language learning",
+   "definition": "Child's language learning (English, Chinese) following reunification",
+   "added_in_v1": false
+  },
+  {
+   "id": "R4.13",
+   "category": "4. Reunification",
+   "name": "Social support",
+   "definition": "Support received for child care during reunification",
+   "added_in_v1": false
+  },
+  {
+   "id": "R4.14",
+   "category": "4. Reunification",
+   "name": "Challenges in the reunification process",
+   "definition": "Practical, legal or administrative difficulties in bringing the child back to the US (e.g., visas, documents, citizenship).",
+   "added_in_v1": true
+  },
+  {
+   "id": "1.1",
+   "category": "1. Child Current School Experiences",
+   "name": "Positive experience",
+   "definition": "Child's positive experiences in general and at specific contexts (classroom, after school program) with specific people (e.g., teachers, peers, coaches) at current school",
+   "added_in_v1": false
+  },
+  {
+   "id": "1.2",
+   "category": "1. Child Current School Experiences",
+   "name": "Negative/challenging experience",
+   "definition": "Child's negative/challenging/unsatisfied experiences (e.g., stress, pressure, discrimination, racism etc.) in general and at specific contexts (classroom, afterschool program) with specific people (e.g., teachers, peers, coaches) at current school",
+   "added_in_v1": false
+  },
+  {
+   "id": "1.5",
+   "category": "1. Child Current School Experiences",
+   "name": "Other support",
+   "definition": "Support the child received from other individuals (e.g., parents, relatives, or other people) on current school work",
+   "added_in_v1": false
+  },
+  {
+   "id": "1.6",
+   "category": "1. Child Current School Experiences",
+   "name": "Programs, activities, and workload",
+   "definition": "Child's workload, activities, programs at current school",
+   "added_in_v1": false
+  },
+  {
+   "id": "1.8",
+   "category": "1. Child Current School Experiences",
+   "name": "Expected changes/ improvement",
+   "definition": "Changes/improvement the parent expected to see at current school",
+   "added_in_v1": false
+  },
+  {
+   "id": "1.G",
+   "category": "1. Child Current School Experiences",
+   "name": "General experience",
+   "definition": "The parent's general description of how the child is doing at the current school (e.g., overall adjustment, grade, academic performance).",
+   "added_in_v1": true
+  },
+  {
+   "id": "2.1",
+   "category": "2. Past school experiences",
+   "name": "Positive experience",
+   "definition": "Positive experiences in general and at specific contexts (classroom, afterschool program) with specific people (e.g., teachers, peers, coaches) in the first school (preschool/elementary school) in the US",
+   "added_in_v1": false
+  },
+  {
+   "id": "2.2",
+   "category": "2. Past school experiences",
+   "name": "Negative/challenging experience",
+   "definition": "Negative/challenging/unsatisfied experiences (e.g., stress, pressure, discrimination, racism etc.) in general and at specific contexts (classroom, afterschool program) with specific people (e.g., teachers, peers, coaches) in the first school (preschool/elementary school) in the US",
+   "added_in_v1": false
+  },
+  {
+   "id": "2.3",
+   "category": "2. Past school experiences",
+   "name": "Teacher/coach interaction/support",
+   "definition": "Interaction with teachers, perception of teachers, and teacher support in the first school (preschool/elementary school) in the US",
+   "added_in_v1": false
+  },
+  {
+   "id": "2.5a",
+   "category": "2. Past school experiences",
+   "name": "Other support",
+   "definition": "Support received from other individuals (e.g., parents, relatives, or other people) on school work in the first school (preschool/elementary school) in the US",
+   "added_in_v1": false
+  },
+  {
+   "id": "2.G",
+   "category": "2. Past school experiences",
+   "name": "General experience",
+   "definition": "The parent's general description of the child's experience in the first school(s) in the US (preschool/elementary school), e.g., overall adjustment and performance.",
+   "added_in_v1": true
+  },
+  {
+   "id": "4.10",
+   "category": "4. Separation experiences",
+   "name": "Unstable care",
+   "definition": "Switching caregivers frequently during separation (e.g., moving between grandparents of both parental sides, changing nannies)",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.12",
+   "category": "4. Separation experiences",
+   "name": "Perspectives about separation",
+   "definition": "The child's perception of the separation, as reported by the parent, including the influence of separation and positive aspects of separation.",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.13",
+   "category": "4. Separation experiences",
+   "name": "Advice for separated children",
+   "definition": "Advice for separated-reunited children",
+   "added_in_v1": false
+  },
+  {
+   "id": "4.14",
+   "category": "4. Separation experiences",
+   "name": "Advice for separated parents",
+   "definition": "Advice for separated-reunited parents",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.2",
+   "category": "6. Current family experience",
+   "name": "Parenting",
+   "definition": "Biological parents' parenting style",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.13",
+   "category": "6. Current family experience",
+   "name": "Challenges in family",
+   "definition": "Challenges/difficulties/stress facing by the family",
+   "added_in_v1": false
+  },
+  {
+   "id": "6.15",
+   "category": "6. Current family experience",
+   "name": "Support",
+   "definition": "Resources/support/protective factors for overcoming challenges",
+   "added_in_v1": false
+  },
+  {
+   "id": "7.1",
+   "category": "7. Immigrant Community",
+   "name": "General perspectives",
+   "definition": "General perspective about the Chinese immigrant community",
+   "added_in_v1": false
+  },
+  {
+   "id": "7.2",
+   "category": "7. Immigrant Community",
+   "name": "Community engagement",
+   "definition": "Engaging in community activities, including cultural events and community services.",
+   "added_in_v1": false
+  },
+  {
+   "id": "7.3",
+   "category": "7. Immigrant Community",
+   "name": "Feelings about engagement",
+   "definition": "Feelings about being part in community activities and interactions with community members.",
+   "added_in_v1": false
+  },
+  {
+   "id": "7.4",
+   "category": "7. Immigrant Community",
+   "name": "Expected changes/improvement",
+   "definition": "Changes/improvement expected to see in the Chinese immigrant community",
+   "added_in_v1": false
+  },
+  {
+   "id": "9.1",
+   "category": "9. Child mental health",
+   "name": "Mental health status",
+   "definition": "The child's mental health status as perceived by the parent",
+   "added_in_v1": false
+  },
+  {
+   "id": "9.5",
+   "category": "9. Child mental health",
+   "name": "Family support",
+   "definition": "Resources/support from the family for the child to overcome mental stress",
+   "added_in_v1": false
+  },
+  {
+   "id": "9.6",
+   "category": "9. Child mental health",
+   "name": "Other support",
+   "definition": "Resources/support from the contexts or individuals for the child to overcome mental stress",
+   "added_in_v1": false
+  },
+  {
+   "id": "9.9",
+   "category": "9. Child mental health",
+   "name": "Support needed for mental health",
+   "definition": "Support or resources needed to improve the child's mental health",
+   "added_in_v1": false
+  },
+  {
+   "id": "9.10",
+   "category": "9. Child mental health",
+   "name": "Influencing factors",
+   "definition": "Factors the parent believes affect the child's mental health, positively or negatively (e.g., family time, schoolwork, games, the parents' own behavior).",
+   "added_in_v1": true
+  },
+  {
+   "id": "11.1",
+   "category": "11. FSI program",
+   "name": "Advices for FSI",
+   "definition": "Providing advices for knowledge, skills, and activities to involve in the FSI",
+   "added_in_v1": false
+  },
+  {
+   "id": "11.2",
+   "category": "11. FSI program",
+   "name": "Attracting families",
+   "definition": "Advice on how to make the program attractive to Chinese immigrant families",
+   "added_in_v1": false
+  },
+  {
+   "id": "12",
+   "category": "12. Self Evaluation",
+   "name": "Self Evaluation",
+   "definition": "The parent's description or evaluation of themselves (e.g., as a parent)",
+   "added_in_v1": false
+  },
+  {
+   "id": "13",
+   "category": "13. Other Evaluation",
+   "name": "Other Evaluation",
+   "definition": "How the child describes or evaluates the parent, as reported by the parent",
+   "added_in_v1": false
+  },
+  {
+   "id": "PMH.1",
+   "category": "Parent mental health",
+   "name": "Mental health status",
+   "definition": "The parent's self-rated or self-described mental health, including the 0-10 rating and the reasons given for it.",
+   "added_in_v1": true
+  },
+  {
+   "id": "PMH.2",
+   "category": "Parent mental health",
+   "name": "Relaxed / positive experiences",
+   "definition": "Situations or activities in which the parent feels happy or relaxed.",
+   "added_in_v1": true
+  },
+  {
+   "id": "PMH.3",
+   "category": "Parent mental health",
+   "name": "Stressed / negative experiences",
+   "definition": "Situations in which the parent feels stressed, upset or unhappy, and the sources of that stress.",
+   "added_in_v1": true
+  },
+  {
+   "id": "PMH.4",
+   "category": "Parent mental health",
+   "name": "Sleep",
+   "definition": "The parent's sleep: hours, timing, quality, waking at night, and tiredness during the day.",
+   "added_in_v1": true
+  },
+  {
+   "id": "SMH",
+   "category": "Spouse mental health",
+   "name": "Spouse mental health",
+   "definition": "The parent's description or rating of the spouse's mental health or emotional state.",
+   "added_in_v1": true
+  },
+  {
+   "id": "CP",
+   "category": "Child personality",
+   "name": "Child personality",
+   "definition": "The parent's description of the indexed child's personality, temperament or typical behavior.",
+   "added_in_v1": true
+  },
+  {
+   "id": "RL",
+   "category": "Recent life",
+   "name": "Recent life",
+   "definition": "How the parent and the family have been doing recently, usually in answer to the opening question of the interview.",
+   "added_in_v1": true
+  },
+  {
+   "id": "CU",
+   "category": "Culture",
+   "name": "Culture",
+   "definition": "Chinese culture, language and values in the family, including the child's connection to Chinese culture and the parents' efforts to pass it on.",
+   "added_in_v1": true
+  },
+  {
+   "id": "3",
+   "category": "3. Child peer connection",
+   "name": "Child peer connection",
+   "definition": "The child's friends and peer relationships as described by the parent (e.g., number of friends, who the child plays with).",
+   "added_in_v1": true
+  }
+ ]
+}
