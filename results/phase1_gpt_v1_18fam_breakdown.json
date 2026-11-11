@@ -1,0 +1,274 @@
+{
+ "child": {
+  "zs": {
+   "by_origin": {
+    "original": {
+     "n": 887,
+     "agreement": 0.7267944381811349
+    },
+    "emerging": {
+     "n": 50,
+     "agreement": 0.8
+    }
+   },
+   "by_coder": {
+    "Rebecca": {
+     "n": 365,
+     "agreement": 0.7378995433789954
+    },
+    "Saige": {
+     "n": 382,
+     "agreement": 0.6919720767888308
+    },
+    "Iris": {
+     "n": 190,
+     "agreement": 0.7947368421052632
+    }
+   },
+   "ai_uses_code_never_used_by_that_coder": {
+    "5.2 in Saige's transcripts": 1.3,
+    "14 in Iris's transcripts": 1.0,
+    "5.5 in Iris's transcripts": 1.0,
+    "4.4 in Iris's transcripts": 1.0,
+    "4.2 in Iris's transcripts": 1.0,
+    "6.1 in Rebecca's transcripts": 0.3
+   }
+  },
+  "knn-k8-qwen3-emb-0.6b": {
+   "by_origin": {
+    "original": {
+     "n": 887,
+     "agreement": 0.7369409996242015
+    },
+    "emerging": {
+     "n": 50,
+     "agreement": 0.76
+    }
+   },
+   "by_coder": {
+    "Rebecca": {
+     "n": 365,
+     "agreement": 0.7479452054794521
+    },
+    "Saige": {
+     "n": 382,
+     "agreement": 0.6972076788830716
+    },
+    "Iris": {
+     "n": 190,
+     "agreement": 0.8017543859649123
+    }
+   },
+   "ai_uses_code_never_used_by_that_coder": {
+    "14 in Iris's transcripts": 1.0,
+    "4.2 in Iris's transcripts": 1.0,
+    "6.1 in Rebecca's transcripts": 0.7,
+    "6.17 in Saige's transcripts": 0.3
+   }
+  },
+  "codes_used_by_some_coders_only": {
+   "1.9": {
+    "name": "Actions/strategies for improvement",
+    "coders": [
+     "Rebecca",
+     "Saige"
+    ]
+   },
+   "6.17": {
+    "name": "Interaction focus",
+    "coders": [
+     "Rebecca"
+    ]
+   },
+   "6.18": {
+    "name": "Educational expectations",
+    "coders": [
+     "Rebecca"
+    ]
+   },
+   "14": {
+    "name": "Parent Evaluation",
+    "coders": [
+     "Rebecca"
+    ]
+   },
+   "2.5a": {
+    "name": "Other support",
+    "coders": [
+     "Rebecca",
+     "Saige"
+    ]
+   },
+   "5.5": {
+    "name": "Coping at reunification",
+    "coders": [
+     "Rebecca",
+     "Saige"
+    ]
+   },
+   "5.2": {
+    "name": "Other reunification challenges",
+    "coders": [
+     "Rebecca"
+    ]
+   },
+   "5.4": {
+    "name": "Negative experiences at reunification",
+    "coders": [
+     "Rebecca",
+     "Saige"
+    ]
+   },
+   "6.1": {
+    "name": "General family experience",
+    "coders": [
+     "Iris",
+     "Saige"
+    ]
+   },
+   "4.10": {
+    "name": "Unstable care",
+    "coders": [
+     "Iris",
+     "Saige"
+    ]
+   },
+   "6.2": {
+    "name": "Parenting",
+    "coders": [
+     "Saige"
+    ]
+   },
+   "4.2": {
+    "name": "Reasons for separation",
+    "coders": [
+     "Saige"
+    ]
+   },
+   "4.6": {
+    "name": "Negative experiences",
+    "coders": [
+     "Saige"
+    ]
+   },
+   "4.4": {
+    "name": "Interaction with other kids",
+    "coders": [
+     "Saige"
+    ]
+   }
+  }
+ },
+ "parent": {
+  "zs": {
+   "by_origin": {
+    "emerging": {
+     "n": 321,
+     "agreement": 0.7123572170301142
+    },
+    "original": {
+     "n": 1070,
+     "agreement": 0.6741433021806854
+    }
+   },
+   "by_coder": {
+    "Quincy": {
+     "n": 879,
+     "agreement": 0.6731133864239667
+    },
+    "Lily": {
+     "n": 512,
+     "agreement": 0.6998697916666666
+    }
+   },
+   "ai_uses_code_never_used_by_that_coder": {
+    "CF2.12 in Lily's transcripts": 6.7,
+    "6.15 in Lily's transcripts": 4.7,
+    "CF2.6 in Lily's transcripts": 1.3,
+    "R4.8 in Lily's transcripts": 1.0,
+    "1.6 in Lily's transcripts": 0.7
+   }
+  },
+  "knn-k8-qwen3-emb-0.6b": {
+   "by_origin": {
+    "emerging": {
+     "n": 321,
+     "agreement": 0.715472481827622
+    },
+    "original": {
+     "n": 1070,
+     "agreement": 0.7096573208722742
+    }
+   },
+   "by_coder": {
+    "Quincy": {
+     "n": 879,
+     "agreement": 0.6981418278346606
+    },
+    "Lily": {
+     "n": 512,
+     "agreement": 0.7330729166666666
+    }
+   },
+   "ai_uses_code_never_used_by_that_coder": {
+    "CF2.12 in Lily's transcripts": 5.0
+   }
+  },
+  "codes_used_by_some_coders_only": {
+   "1.6": {
+    "name": "Programs, activities, and workload",
+    "coders": [
+     "Quincy"
+    ]
+   },
+   "6.15": {
+    "name": "Support",
+    "coders": [
+     "Quincy"
+    ]
+   },
+   "CF2.4b": {
+    "name": "Coping with father-child conflicts",
+    "coders": [
+     "Quincy"
+    ]
+   },
+   "CF2.7": {
+    "name": "Effectiveness of efforts",
+    "coders": [
+     "Quincy"
+    ]
+   },
+   "CF2.6": {
+    "name": "Parents' efforts on improving family functioning",
+    "coders": [
+     "Quincy"
+    ]
+   },
+   "CF2.12": {
+    "name": "Support needed",
+    "coders": [
+     "Quincy"
+    ]
+   },
+   "R4.14": {
+    "name": "Challenges in the reunification process",
+    "coders": [
+     "Quincy"
+    ]
+   },
+   "R4.8": {
+    "name": "Parents' feelings about family engagement",
+    "coders": [
+     "Quincy"
+    ]
+   },
+   "4.10": {
+    "name": "Unstable care",
+    "coders": [
+     "Quincy"
+    ]
+   }
+  }
+ }
+}

@@ -49,7 +49,7 @@ def main():
                               "示例的人工共识码": "; ".join(nm(c) for c in s["gold"]),
                               "示例的前置提问": s.get("context_q") or "", "示例 segment 原文": s["text"]})
     readme = pd.DataFrame({"说明": [
-        "Phase 1 · GPT few-shot(condition 2)每条 test segment 实际放进 prompt 的 8 个示例,以及两种条件 3 遍的回答。codebook v0,gpt-6.1-sol,reasoning effort medium。",
+        "Phase 1 · GPT few-shot(condition 2)每条 test segment 实际放进 prompt 的 8 个示例,以及两种条件 3 遍的回答。codebook V1(2026-11-02 定稿),gpt-6.1-sol,reasoning effort medium。",
         f"范围:fold {' / '.join(map(str, a.folds))};child 和 parent 两侧。",
         "检索:Qwen3-Embedding-0.6B 把 [前置提问 + segment] 编成向量,用余弦相似度从'该 fold 以外所有家庭、同一侧'的已编码 segment 中取最相似的 8 条;排名 1 = 最相似。3 遍运行用的示例完全相同,只有模型的回答可能不同。",
         "示例在 prompt 里的格式:前置提问(如有)+ segment 原文 + 'Code(s) assigned by the research team: [码号] 码名';8 条示例之后是要编码的 segment。",
