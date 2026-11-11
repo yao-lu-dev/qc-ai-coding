@@ -1,0 +1,105 @@
+{
+ "child": {
+  "overlap_emb_zs_r0": {
+   "both_agree": 542,
+   "both_disagree": 183,
+   "only_emb": 71,
+   "only_zs": 141,
+   "both_disagree_same_code": 107
+  },
+  "distinct_codes_predicted": {
+   "emb": 67,
+   "tfidf": 62,
+   "zs_r0": 74,
+   "consensus": 72
+  },
+  "by_code_frequency": {
+   "used >=15 times": {
+    "n_test_segments": 765,
+    "n_codes": 45,
+    "tfidf": 0.6562091503267974,
+    "emb": 0.6941176470588235,
+    "zs": 0.7315904139433552,
+    "knn": 0.7546840958605664
+   },
+   "used <15 times": {
+    "n_test_segments": 172,
+    "n_codes": 30,
+    "tfidf": 0.32558139534883723,
+    "emb": 0.47674418604651164,
+    "zs": 0.7267441860465116,
+    "knn": 0.6647286821705427
+   }
+  },
+  "few_shot_retrieval_by_code_frequency_run0": {
+   "used <15 times": {
+    "n": 172,
+    "share_with_any_shot_carrying_consensus": 0.7790697674418605,
+    "mean_shots_carrying_consensus": 2.511627906976744,
+    "zs_right_knn_wrong": 13,
+    "of_which_knn_code_appears_in_shots": 1.0,
+    "of_which_knn_code_is_common": 0.7692307692307693
+   },
+   "used >=15 times": {
+    "n": 765,
+    "share_with_any_shot_carrying_consensus": 0.9124183006535947,
+    "mean_shots_carrying_consensus": 4.56078431372549,
+    "zs_right_knn_wrong": 36,
+    "of_which_knn_code_appears_in_shots": 1.0,
+    "of_which_knn_code_is_common": 0.8055555555555556
+   }
+  }
+ },
+ "parent": {
+  "overlap_emb_zs_r0": {
+   "both_agree": 709,
+   "both_disagree": 317,
+   "only_emb": 124,
+   "only_zs": 241,
+   "both_disagree_same_code": 114
+  },
+  "distinct_codes_predicted": {
+   "emb": 74,
+   "tfidf": 68,
+   "zs_r0": 86,
+   "consensus": 87
+  },
+  "by_code_frequency": {
+   "used >=15 times": {
+    "n_test_segments": 1214,
+    "n_codes": 58,
+    "tfidf": 0.556013179571664,
+    "emb": 0.6663920922570017,
+    "zs": 0.7097748489840747,
+    "knn": 0.757550796265788
+   },
+   "used <15 times": {
+    "n_test_segments": 177,
+    "n_codes": 31,
+    "tfidf": 0.062146892655367235,
+    "emb": 0.13559322033898305,
+    "zs": 0.49905838041431266,
+    "knn": 0.391713747645951
+   }
+  },
+  "few_shot_retrieval_by_code_frequency_run0": {
+   "used <15 times": {
+    "n": 177,
+    "share_with_any_shot_carrying_consensus": 0.4293785310734463,
+    "mean_shots_carrying_consensus": 0.8418079096045198,
+    "zs_right_knn_wrong": 26,
+    "of_which_knn_code_appears_in_shots": 0.9615384615384616,
+    "of_which_knn_code_is_common": 0.8846153846153846
+   },
+   "used >=15 times": {
+    "n": 1214,
+    "share_with_any_shot_carrying_consensus": 0.8393739703459637,
+    "mean_shots_carrying_consensus": 3.525535420098847,
+    "zs_right_knn_wrong": 46,
+    "of_which_knn_code_appears_in_shots": 0.9347826086956522,
+    "of_which_knn_code_is_common": 0.7608695652173914
+   }
+  }
+ },
+ "note": "code frequency = number of consensus segments with that code across all 22 families (descriptive grouping only); GPT columns = mean of 3 runs; baselines = 1 deterministic run"
+}
