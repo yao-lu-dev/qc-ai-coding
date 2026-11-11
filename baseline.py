@@ -157,7 +157,8 @@ def cmd_curve(a):
     os.makedirs(out_dir, exist_ok=True)
     for side in a.sides:
         units = load(side)
-        for f, fams in enumerate(folds()):
+        for f in (a.folds if a.folds is not None else range(5)):
+            fams = folds()[f]
             test = [u for u in units if u["family"] in fams]
             for d in range(a.draws):
                 order = D["orders"][f][d]
@@ -223,6 +224,7 @@ def main():
     ap.add_argument("--feats", nargs="+", default=list(FEATS))
     ap.add_argument("--draws", type=int, default=5)
     ap.add_argument("--out", default=None)
+    ap.add_argument("--folds", type=int, nargs="+", default=None, help="curve: only these folds (files already written are skipped)")
     a = ap.parse_args()
     {"full": cmd_full, "curve": cmd_curve, "curve-report": cmd_curve_report}[a.cmd](a)
 
