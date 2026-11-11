@@ -130,11 +130,21 @@ def main():
     ap.add_argument("--workers", type=int, default=16)
     ap.add_argument("--max_out", type=int, default=4000)
     ap.add_argument("--tag", default="")
+    ap.add_argument("--pool-n", type=int, default=0,
+                    help="data-efficiency: retrieve only from the first N training families of the saved draw")
+    ap.add_argument("--pool-draw", type=int, default=0)
     a = ap.parse_args()
 
     os.makedirs(CACHE, exist_ok=True); os.makedirs("runs", exist_ok=True)
     units = load_units(a.side)
     test, pool = split_units(units, a.split)
+    pool_fams = None
+    if a.pool_n:
+        assert a.cond == "knn" and a.split.startswith("fold:"), "--pool-n is for knn on a test fold"
+        order = json.load(open("results/data_efficiency_draws.json"))["orders"][int(a.split.split(":")[1])][a.pool_draw]
+        pool_fams = order[:a.pool_n]
+        pool = [u for u in pool if u["family"] in set(pool_fams)]
+        assert len({u["family"] for u in pool}) == a.pool_n
     if a.limit:
         test = test[:a.limit]
     client = get_client()
@@ -153,6 +163,8 @@ def main():
             retr = EmbRetriever(pool, a.retriever, a.side)
 
     cond_name = a.cond + (f"-k{a.k}-{a.retriever}" if a.cond == "knn" else "")
+    if a.pool_n:
+        cond_name += f"-pool{a.pool_n}d{a.pool_draw}"
     name = f"{a.side}__{a.split.replace(':', '')}__{cond_name}__{a.model}__{a.effort}__r{a.run}{a.tag}"
 
     jobs = []
@@ -193,6 +205,7 @@ def main():
                                     model_version=r.get("model"), usage=us), ensure_ascii=False) + "\n")
     meta = dict(name=name, side=a.side, split=a.split, cond=a.cond, k=a.k if retr else None,
                 retriever=a.retriever if retr else None, model=a.model, effort=a.effort, run=a.run,
+                pool_families=pool_fams, pool_size=len(pool) if retr else None,
                 n=len(test), from_cache=n_cached, wall_s=round(time.time() - t0, 1),
                 prompt_version=P.PROMPT_VERSION, codebook_version=cb.CODEBOOK_VERSION, totals=tot,
                 model_versions=sorted({(results[u['uid']][0].get('model') or '') for u in test}))
