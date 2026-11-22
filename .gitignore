@@ -15,3 +15,10 @@ __pycache__/
 logs_*.txt
 runs_v0/
 runs_baseline/
+# Phase 3 (GPU) artefacts and local AWS state
+models/
+adapters/
+adapters_*/
+.aws-local/
+.venv-*/
+logs/

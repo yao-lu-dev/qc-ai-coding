@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# Phase 3 jobs on the GPU instance. Every job skips outputs that already exist, so a job can simply be
+# started again after an interruption.  Run in the background so an SSH disconnect does not kill it:
+#   nohup bash ft/phase3.sh pilot > logs/pilot.log 2>&1 &
+#
+#   pilot                         fold 0 child: train once (measures tokens/s), predict; 100-item zero-shot sample
+#   train  SIDE VARIANT "SEEDS" "FOLDS" [POOL_N]   QLoRA adapters, e.g.  train child compact "0" "0 1 2 3 4"
+#   ft     SIDE VARIANT "SEEDS" "FOLDS" [POOL_N]   predictions with those adapters (vLLM, no thinking)
+#   zs     SIDE "RUNS" "FOLDS"                     condition 5: Qwen zero-shot, default thinking
+#   knn    SIDE "RUNS" "FOLDS"                     condition 2 with Qwen (needs data/emb/qwen3-emb-0.6b_<side>.npz)
+set -euo pipefail
+cd ~/qc-ai-coding
+mkdir -p logs
+TRAIN=".venv-train/bin/python"
+VLLM=".venv-vllm/bin/python"
+export QC_BASE=models/Qwen3.8-27B QC_INFER_BASE=models/Qwen3.8-27B-FP8 TOKENIZERS_PARALLELISM=false
+splits() { for f in $1; do printf "fold:%s " "$f"; done; }
+
+job="${1:?job}"; shift
+case "$job" in
+  pilot)
+    $TRAIN ft/train_qlora.py --side child --split fold:0 --variant "${1:-compact}" --seed 0
+    $VLLM run_open.py --side child --splits fold:0 --cond ft --variant "${1:-compact}" --run 0 \
+      --adapter-pattern "adapters/{side}__{split}__ft-${1:-compact}__s{run}"
+    $VLLM run_open.py --side child --splits fold:0 --cond zs --run 0 --limit 100 --tag=-pilot100
+    ;;
+  train)
+    side=$1 variant=$2 seeds=$3 folds=$4 pool=${5:-0}
+    for s in $seeds; do for f in $folds; do
+      $TRAIN ft/train_qlora.py --side "$side" --split "fold:$f" --variant "$variant" --seed "$s" --pool-n "$pool"
+    done; done
+    ;;
+  ft)
+    side=$1 variant=$2 seeds=$3 folds=$4 pool=${5:-0}
+    cond="ft-$variant"; [[ "$pool" != 0 ]] && cond="$cond-pool${pool}d0"
+    for s in $seeds; do
+      $VLLM run_open.py --side "$side" --splits $(splits "$folds") --cond ft --variant "$variant" --run "$s" \
+        --pool-n "$pool" --adapter-pattern "adapters/{side}__{split}__${cond}__s{run}"
+    done
+    ;;
+  zs|knn)
+    side=$1 runs=$2 folds=$3
+    for r in $runs; do
+      $VLLM run_open.py --side "$side" --splits $(splits "$folds") --cond "$job" --run "$r"
+    done
+    ;;
+  *) echo "unknown job $job"; exit 1 ;;
+esac
+echo "JOB_DONE $job $*"
