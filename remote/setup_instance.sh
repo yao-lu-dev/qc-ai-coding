@@ -25,10 +25,13 @@ if [[ ! -x .venv-vllm/bin/python ]]; then
 fi
 
 export HF_HUB_ENABLE_HF_TRANSFER=1
-# bf16 weights for QLoRA training (~56 GB) and the official FP8 checkpoint for vLLM inference (~29 GB)
+# official bf16 weights (~56 GB): QLoRA training (loaded in 4-bit) and vLLM inference on the A100 80GB.
+# On a 48 GB card set QC_FP8=1 to also fetch the official FP8 checkpoint for inference.
 [[ -f models/Qwen3.8-27B/config.json ]] || .venv-train/bin/hf download Qwen/Qwen3.8-27B --local-dir models/Qwen3.8-27B
-[[ -f models/Qwen3.8-27B-FP8/config.json ]] || .venv-train/bin/hf download Qwen/Qwen3.8-27B-FP8 --local-dir models/Qwen3.8-27B-FP8
-for m in Qwen3.8-27B Qwen3.8-27B-FP8; do
+if [[ "${QC_FP8:-0}" == 1 && ! -f models/Qwen3.8-27B-FP8/config.json ]]; then
+  .venv-train/bin/hf download Qwen/Qwen3.8-27B-FP8 --local-dir models/Qwen3.8-27B-FP8
+fi
+for m in $(ls models); do
   echo "$m revision: $(cat models/$m/.cache/huggingface/download/config.json.metadata 2>/dev/null | head -1)"
 done
 

@@ -169,7 +169,7 @@ def main():
     ap.add_argument("--variant", default="compact", choices=S.VARIANTS, help="ft prompt variant (must match training)")
     ap.add_argument("--adapter-pattern", default=None,
                     help="ft: e.g. adapters/{side}__{split}__ft-compact__s{run}  ({split} = fold0 style)")
-    ap.add_argument("--model", default=os.environ.get("QC_INFER_BASE", "models/Qwen3.8-27B-FP8"))
+    ap.add_argument("--model", default=os.environ.get("QC_INFER_BASE", "models/Qwen3.8-27B"))
     ap.add_argument("--model-tag", default="qwen3.8-27b")
     ap.add_argument("--mode", default=None, choices=["think", "nothink"],
                     help="default: think for zs/knn (model default), nothink for ft (trained without thinking)")
