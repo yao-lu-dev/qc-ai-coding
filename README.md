@@ -19,8 +19,8 @@ Private research code for the Satellite Babies interview study. **No study data 
 | `ft/train_qlora.py` | QLoRA fine-tuning (4-bit NF4 base, LoRA on attention + MLP, loss on the answer only) |
 | `ft/phase3.sh` | Phase 3 job runner on the GPU instance (pilot, train, ft, zs, knn) |
 | `ft/make_tiny_model.py` | random tiny model with the Qwen3.8 architecture for CPU smoke tests |
-| `aws/` | instance lifecycle from the Mac: `launch.sh`, `ctl.sh status/ssh/push/pull/stop/terminate` |
-| `remote/` | instance setup (`setup_instance.sh`: two venvs + model download) and the idle guard installed at first boot |
+| `runpod/` | pod lifecycle from the Mac via `runpodctl`: `launch.sh`, `ctl.sh status/ssh/push/pull/guard/stop/delete/cost` |
+| `remote/` | on the pod: `setup_instance.sh` (two venvs + model download, all on the network volume), `idle_guard.sh`, `env.sh` |
 
 ## Reproduce
 
@@ -33,15 +33,19 @@ python run_openai.py --side child --split dev --cond zs --effort medium     # pi
 python evaluate.py runs/child__dev__zs__gpt-6.1-sol__medium__r0.jsonl
 ```
 
-## Phase 3 on AWS (fine-tuning, open-weight model)
+## Phase 3 on RunPod (fine-tuning, open-weight model)
+
+One A100 80GB pod (Secure Cloud) with a network volume mounted at `/workspace`; code, data, venvs, models,
+runs and adapters all live on the volume, so pods can be deleted between sessions.
 
 ```bash
-# on the Mac (AWS CLI configured as IAM user qc-finetune, region us-east-1)
-bash aws/launch.sh                  # g6e.xlarge (1x L40S 48 GB), stops itself after 30 idle minutes
-bash aws/ctl.sh push                # code + data/ (segments, folds, codebook examples, embeddings)
-bash aws/ctl.sh ssh 'cd qc-ai-coding && nohup bash remote/setup_instance.sh > logs/setup.log 2>&1 &'
-bash aws/ctl.sh ssh 'cd qc-ai-coding && nohup bash ft/phase3.sh pilot > logs/pilot.log 2>&1 &'
-bash aws/ctl.sh ssh 'tail -n 20 qc-ai-coding/logs/pilot.log'
-bash aws/ctl.sh pull                # runs/, adapters/, logs/ back to the Mac
-bash aws/ctl.sh stop
+# on the Mac (runpodctl configured with an API key: Pods + Volumes read/write)
+bash runpod/launch.sh               # creates the volume on first use, starts the pod, prints the ssh command
+bash runpod/ctl.sh push             # code + data/ (segments, folds, codebook examples, embeddings)
+bash runpod/ctl.sh guard            # pod stops itself after 30 idle minutes
+bash runpod/ctl.sh ssh 'cd /workspace/qc-ai-coding && nohup bash remote/setup_instance.sh > logs/setup.log 2>&1 &'
+bash runpod/ctl.sh ssh 'cd /workspace/qc-ai-coding && nohup bash ft/phase3.sh pilot > logs/pilot.log 2>&1 &'
+bash runpod/ctl.sh ssh 'tail -n 20 /workspace/qc-ai-coding/logs/pilot.log'
+bash runpod/ctl.sh pull             # runs/, logs/, adapter configs and train logs back to the Mac
+bash runpod/ctl.sh delete           # end of session; the volume keeps everything
 ```

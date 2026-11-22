@@ -19,6 +19,6 @@ runs_baseline/
 models/
 adapters/
 adapters_*/
-.aws-local/
+.runpod-local/
 .venv-*/
 logs/

@@ -1,14 +1,15 @@
 #!/usr/bin/env bash
-# One-time setup on the GPU instance (idempotent; re-running skips what is done):
-#   cd ~/qc-ai-coding && bash remote/setup_instance.sh 2>&1 | tee logs/setup.log
+# One-time setup on the GPU pod (idempotent; re-running skips what is done). Everything goes to the
+# network volume (/workspace), so a new pod next time finds the venvs and models already there:
+#   cd /workspace/qc-ai-coding && nohup bash remote/setup_instance.sh > logs/setup.log 2>&1 &
 # Two virtual environments because vLLM pins its own torch/transformers:
 #   .venv-train  transformers + peft + bitsandbytes + fla kernels  (ft/train_qlora.py)
 #   .venv-vllm   vLLM                                              (run_open.py)
 set -euo pipefail
-cd ~/qc-ai-coding
+cd "${QC_DIR:-/workspace/qc-ai-coding}"
 mkdir -p logs models
-command -v uv >/dev/null || { curl -LsSf https://astral.sh/uv/install.sh | sh; }
-export PATH="$HOME/.local/bin:$PATH"
+source remote/env.sh
+command -v uv >/dev/null || { curl -LsSf https://astral.sh/uv/install.sh | env UV_INSTALL_DIR=/workspace/.uv-bin sh; }
 COMMON="pandas openpyxl python-docx scikit-learn numpy rapidfuzz huggingface_hub[cli] hf_transfer"
 
 if [[ ! -x .venv-train/bin/python ]]; then
@@ -35,5 +36,5 @@ nvidia-smi --query-gpu=name,memory.total,driver_version --format=csv
 .venv-train/bin/python -c "import torch,transformers,peft;print('train env', torch.__version__, transformers.__version__, peft.__version__, torch.cuda.is_available())"
 .venv-train/bin/python -c "import fla; print('fla ok')" || true
 .venv-vllm/bin/python -c "import vllm;print('vllm', vllm.__version__)"
-df -h ~ | tail -1
+df -h /workspace | tail -1
 echo SETUP_DONE

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Phase 3 jobs on the GPU instance. Every job skips outputs that already exist, so a job can simply be
+# Phase 3 jobs on the GPU pod. Every job skips outputs that already exist, so a job can simply be
 # started again after an interruption.  Run in the background so an SSH disconnect does not kill it:
 #   nohup bash ft/phase3.sh pilot > logs/pilot.log 2>&1 &
 #
@@ -9,8 +9,9 @@
 #   zs     SIDE "RUNS" "FOLDS"                     condition 5: Qwen zero-shot, default thinking
 #   knn    SIDE "RUNS" "FOLDS"                     condition 2 with Qwen (needs data/emb/qwen3-emb-0.6b_<side>.npz)
 set -euo pipefail
-cd ~/qc-ai-coding
+cd "${QC_DIR:-/workspace/qc-ai-coding}"
 mkdir -p logs
+source remote/env.sh
 TRAIN=".venv-train/bin/python"
 VLLM=".venv-vllm/bin/python"
 export QC_BASE=models/Qwen3.8-27B QC_INFER_BASE=models/Qwen3.8-27B-FP8 TOKENIZERS_PARALLELISM=false
