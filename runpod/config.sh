@@ -31,8 +31,8 @@ vs=[v for v in json.load(sys.stdin) if v.get("name")=="'"$QC_NAME"'"]
 print(vs[0]["id"] if vs else "")'
 }
 
-qc_ssh_target() {  # -> "<ip> <port>" from runpodctl ssh info
-  runpodctl ssh info "$1" 2>/dev/null | _py '
+qc_ssh_target() {  # -> "<ip> <port>" from the pod details (runpodctl pod get ... "ssh": {"ip", "port"})
+  runpodctl pod get "$1" 2>/dev/null | _py '
 import json,re,sys
 raw=sys.stdin.read()
 m=re.search(r"root@([0-9.]+)\s+-p\s+(\d+)", raw) or re.search(r"-p\s+(\d+)\s+root@([0-9.]+)", raw)
