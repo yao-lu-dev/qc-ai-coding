@@ -1,0 +1,67 @@
+{
+ "date": "2026-11-22",
+ "why": "the 2026-11-10 backup (data/) was lost; Level A data rebuilt with the same code so Qwen runs use exactly the GPT-6.1 test data",
+ "sources": {
+  "coded segments": "Coded Segments (child/parents interviews N=22).xlsx (Project files; identical size to Drive and Downloads copies)",
+  "transcripts": "Drive 'Interview Transcripts (Final)' = ~/Downloads/Qualitative Coding Research (byte-identical sizes), 48 docx",
+  "codebook examples": "sheets 'Codebook - child/parent' of Qualitative_coding_blind_review_items.xlsx (Drive, written by export_review.py from data/codebook_examples_<side>.json; split on newline)",
+  "code": "prep.py at commit ce522e2 (unchanged since the GPT runs)"
+ },
+ "checks": {
+  "test segments": {
+   "child": 937,
+   "parent": 1391,
+   "matches results/phase1_gpt_v1_18fam.json n": true
+  },
+  "per-doc agreement x 3 runs x rebuilt n is an integer": "72/72 (results/phase1_gpt_v1_18fam_compare.json)",
+  "blind-review items: passage found and preceding question identical": {
+   "child": "243/243",
+   "parent": "422/422"
+  },
+  "codebook sheet code/name/definition identical to codebook_v1.json": {
+   "child": "76/76",
+   "parent": "89/89"
+  },
+  "context_q located": {
+   "child": "1163/1163",
+   "parent": "1734/1740 (6 not located, as in the original pipeline)"
+  },
+  "folds": [
+   [
+    "F003",
+    "F013",
+    "F027",
+    "F028"
+   ],
+   [
+    "F008",
+    "F014",
+    "F025",
+    "F031"
+   ],
+   [
+    "F007",
+    "F009",
+    "F023",
+    "F030"
+   ],
+   [
+    "F001",
+    "F011",
+    "F026"
+   ],
+   [
+    "F004",
+    "F029",
+    "F032"
+   ]
+  ]
+ },
+ "sha256": {
+  "data/codebook_examples_child.json": "4aee0e05ce5eecade7b47a91bd6e60ef9b38c425eb7f50466384c35dc77c4dfe",
+  "data/codebook_examples_parent.json": "8513fce037526066ea8c698f18f06fc229fe88d18bc1f4d5fa34e2ee17cfa9d2",
+  "data/folds.json": "eb856546b5e4b9c8382e220473c3effc8d0797cb80f10ea785b4efb198868c03",
+  "data/segments_child.jsonl": "d1878108331f6f3ee213a092052f4c9fa5314e53153fa1852ec7f184794223ec",
+  "data/segments_parent.jsonl": "b9b593be1eb1939cc1cd694b694754fa0034f2349caeb81fb8cc2b3c15ef1d27"
+ }
+}
