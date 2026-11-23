@@ -27,11 +27,17 @@ if [[ -n "$ID" ]]; then
 else
   ENV=$(python3 -c 'import json,sys; print(json.dumps({"PUBLIC_KEY": open(sys.argv[1]).read().strip(), "QC_IDLE_MIN": sys.argv[2]}))' \
         "$QC_SSH_KEY.pub" "$QC_IDLE_MIN")
-  echo "creating pod: $QC_GPU, $QC_CLOUD, $QC_DC"
-  runpodctl pod create --name "$QC_NAME" --gpu-id "$QC_GPU" --gpu-count 1 --cloud-type "$QC_CLOUD" \
-    --data-center-ids "$QC_DC" --image "$QC_IMAGE" --container-disk-in-gb "$QC_CONTAINER_GB" \
-    --network-volume-id "$NV" --ports "22/tcp" --env "$ENV" --wait --wait-timeout 20m > "$QC_LOCAL/pod.json"
+  for GPU in "$QC_GPU" "$QC_GPU_FALLBACK"; do
+    echo "creating pod: $GPU, $QC_CLOUD, $QC_DC"
+    if runpodctl pod create --name "$QC_NAME" --gpu-id "$GPU" --gpu-count 1 --cloud-type "$QC_CLOUD" \
+        --data-center-ids "$QC_DC" --image "$QC_IMAGE" --container-disk-in-gb "$QC_CONTAINER_GB" \
+        --network-volume-id "$NV" --ports "22/tcp" --env "$ENV" --wait --wait-timeout 20m > "$QC_LOCAL/pod.json" 2>&1; then
+      break
+    fi
+    cat "$QC_LOCAL/pod.json"; echo
+  done
   ID=$(qc_pod_id)
+  [[ -n "$ID" ]] || { echo "no pod could be created"; exit 1; }
 fi
 
 for i in $(seq 1 30); do qc_ssh "$ID" true 2>/dev/null && break; sleep 10; done

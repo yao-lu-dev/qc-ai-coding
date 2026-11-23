@@ -1,7 +1,9 @@
 # Shared settings for runpod/*.sh (run on the Mac from the repo root; needs runpodctl configured).
 QC_NAME="qc-finetune"                                   # pod and network-volume name
-QC_GPU="${QC_GPU:-NVIDIA A100-SXM4-80GB}"               # Secure Cloud ~$2.19/h (2026-11-22)
-QC_DC="${QC_DC:-US-MD-1}"                               # network volume and pod must share a data center
+QC_GPU="${QC_GPU:-NVIDIA H100 NVL}"                     # 94 GB Hopper, Secure Cloud ~$3.19/h (2026-11-22)
+QC_GPU_FALLBACK="${QC_GPU_FALLBACK:-NVIDIA H100 80GB HBM3}"  # H100 SXM ~$4.39/h, same data center
+QC_DC="${QC_DC:-US-GA-2}"                               # US data center with network volumes and H100/H200 stock
+                                                        # (US-MD-1 has A100s but no network volumes)
 QC_CLOUD="SECURE"                                       # RunPod-operated data centers (interview text is study data)
 QC_IMAGE="${QC_IMAGE:-runpod/pytorch:1.0.3-cu1281-torch291-ubuntu2404}"
 QC_VOLUME_GB="${QC_VOLUME_GB:-250}"                     # models (~85 GB) + venvs + runs/adapters; ~$0.07/GB-month
