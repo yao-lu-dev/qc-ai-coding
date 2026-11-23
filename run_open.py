@@ -216,6 +216,10 @@ def main():
         if adapter:
             assert os.path.exists(os.path.join(adapter, "adapter_config.json")), f"missing adapter {adapter}"
         jobs, fams, n_pool = build_jobs(a, side, split)
+        if adapter:   # the adapter must never have seen the families it is now asked to code
+            tl = json.load(open(os.path.join(adapter, "train_log.json")))
+            leak = set(tl["train_families"]) & {j["u"]["family"] for j in jobs}
+            assert not leak, f"adapter {adapter} was trained on test families {leak}"
         plan.append(dict(split=split, name=name, adapter=adapter, jobs=jobs, fams=fams, n_pool=n_pool))
     if not plan:
         return

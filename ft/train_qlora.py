@@ -103,6 +103,8 @@ def main():
 
     units = S.load_units(a.side)
     test, train, fams = S.split_units(units, a.split, a.pool_n, a.pool_draw)
+    leak = {u["family"] for u in train} & {u["family"] for u in test}
+    assert not leak, f"test families in the training data: {leak}"
     exs = S.train_examples(train, a.side, a.variant)
     data, skipped = [], 0
     for ex in exs:
@@ -174,7 +176,8 @@ def main():
 
     model.save_pretrained(out)
     meta = dict(name=name, side=a.side, split=a.split, variant=a.variant, base=a.model, seed=a.seed,
-                train_families=sorted({u["family"] for u in train}), pool_families=fams,
+                train_families=sorted({u["family"] for u in train}), test_families=sorted({u["family"] for u in test}),
+                pool_families=fams,
                 n_train_segments=len(train), n_examples=len(data), skipped_over_max_len=skipped,
                 tokens_per_epoch=n_tok, epochs=a.epochs, optimizer_steps=total, grad_accum=a.grad_accum,
                 lr=a.lr, warmup_steps=warm, lora=dict(r=a.r, alpha=a.alpha, dropout=a.dropout, targets=a.targets,
