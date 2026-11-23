@@ -95,7 +95,7 @@ class VLLM:
         self.a = a
         kw = dict(model=a.model, max_model_len=a.max_model_len, enable_prefix_caching=True,
                   gpu_memory_utilization=a.gpu_mem, seed=a.run, limit_mm_per_prompt={"image": 0, "video": 0},
-                  tensor_parallel_size=a.tp)
+                  tensor_parallel_size=a.tp, max_num_seqs=a.max_num_seqs)
         if lora:
             kw.update(enable_lora=True, max_lora_rank=a.max_lora_rank, max_loras=1)
         self.llm = LLM(**kw)
@@ -187,6 +187,8 @@ def main():
     ap.add_argument("--gpu-mem", type=float, default=0.92)
     ap.add_argument("--max-lora-rank", type=int, default=16)
     ap.add_argument("--tp", type=int, default=1)
+    ap.add_argument("--max-num-seqs", type=int, default=256,
+                    help="concurrent sequences; Qwen3.8's linear-attention state needs one cache block per sequence")
     ap.add_argument("--backend", default="vllm", choices=["vllm", "hf"])
     ap.add_argument("--hf-4bit", action="store_true", help="hf backend: load the bf16 base in 4-bit NF4 on the GPU")
     ap.add_argument("--tag", default="")
