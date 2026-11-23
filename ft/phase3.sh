@@ -5,8 +5,9 @@
 #
 #   infer-pilot SIDE [N]          Qwen zero-shot on N items of the dev set (default 100): thinking length, speed, parse rate
 #   pilot                         fold 0 child: train once (measures tokens/s), predict
-#   train  SIDE VARIANT "SEEDS" "FOLDS" [POOL_N]   QLoRA adapters, e.g.  train child compact "0" "0 1 2 3 4"
-#   ft     SIDE VARIANT "SEEDS" "FOLDS" [POOL_N]   predictions with those adapters (vLLM, no thinking)
+#   train  SIDE "SEEDS" ["FOLDS"] ["POOL_NS"]      QLoRA adapters (no codebook in the prompt), e.g. train child "0 1 2"
+#   ft     SIDE "SEEDS" ["FOLDS"] ["POOL_NS"]      predictions with those adapters (vLLM, no thinking)
+#   main / de                                       condition 4 main result (3 seeds) / data efficiency (2, 4, 8 families)
 #   zs     SIDE "RUNS" "FOLDS"                     condition 5: Qwen zero-shot, default thinking
 #   knn    SIDE "RUNS" "FOLDS"                     condition 2 with Qwen (needs data/emb/qwen3-emb-0.6b_<side>.npz)
 set -euo pipefail
@@ -20,31 +21,38 @@ export QC_BASE=models/Qwen3.8-27B QC_INFER_BASE=${QC_INFER_BASE:-models/Qwen3.8-
 splits() { for f in $1; do printf "fold:%s " "$f"; done; }
 
 job="${1:?job}"; shift
+ALL="0 1 2 3 4"
 case "$job" in
   infer-pilot)
     $VLLM run_open.py --side "${1:-child}" --splits dev --cond zs --run 0 --limit "${2:-100}" --tag=-pilot
     ;;
-  pilot)
-    $TRAIN ft/train_qlora.py --side child --split fold:0 --variant "${1:-compact}" --seed 0
-    $VLLM run_open.py --side child --splits fold:0 --cond ft --variant "${1:-compact}" --run 0 \
-      --adapter-pattern "adapters/{side}__{split}__ft-${1:-compact}__s{run}"
+  pilot)            # child fold 0, seed 0, no codebook in the prompt: speed, memory, agreement
+    $TRAIN ft/train_qlora.py --side child --splits fold:0 --variant none --seeds 0
+    $VLLM run_open.py --side child --splits fold:0 --cond ft --variant none --run 0 \
+      --adapter-pattern "adapters/{side}__{split}__ft-none__s{run}"
     ;;
-  train)
-    side=$1 variant=$2 seeds=$3 folds=$4 pool=${5:-0}
-    for s in $seeds; do for f in $folds; do
-      $TRAIN ft/train_qlora.py --side "$side" --split "fold:$f" --variant "$variant" --seed "$s" --pool-n "$pool"
+  train)            # train SIDE "SEEDS" "FOLDS" ["POOL_NS"]   (variant: none)
+    side=$1 seeds=$2 folds=${3:-$ALL} pools=${4:-0}
+    $TRAIN ft/train_qlora.py --side "$side" --splits $(splits "$folds") --variant none --seeds $seeds --pool-ns $pools
+    ;;
+  ft)               # ft SIDE "SEEDS" "FOLDS" ["POOL_NS"]: predictions with those adapters (vLLM, no thinking)
+    side=$1 seeds=$2 folds=${3:-$ALL} pools=${4:-0}
+    for p in $pools; do for s in $seeds; do
+      cond="ft-none"; [[ "$p" != 0 ]] && cond="$cond-pool${p}d0"
+      $VLLM run_open.py --side "$side" --splits $(splits "$folds") --cond ft --variant none --run "$s" \
+        --pool-n "$p" --adapter-pattern "adapters/{side}__{split}__${cond}__s{run}"
     done; done
     ;;
-  ft)
-    side=$1 variant=$2 seeds=$3 folds=$4 pool=${5:-0}
-    cond="ft-$variant"; [[ "$pool" != 0 ]] && cond="$cond-pool${pool}d0"
-    for s in $seeds; do
-      $VLLM run_open.py --side "$side" --splits $(splits "$folds") --cond ft --variant "$variant" --run "$s" \
-        --pool-n "$pool" --adapter-pattern "adapters/{side}__{split}__${cond}__s{run}"
-    done
+  main)             # condition 4 main result: both sides, 5 folds, 3 seeds -> train, then predict
+    for side in child parent; do bash "$0" train "$side" "0 1 2" "$ALL" 0; done
+    for side in child parent; do bash "$0" ft "$side" "0 1 2" "$ALL" 0; done
+    ;;
+  de)               # data efficiency: 2 / 4 / 8 training families, seed 0
+    for side in child parent; do bash "$0" train "$side" "0" "$ALL" "2 4 8"; done
+    for side in child parent; do bash "$0" ft "$side" "0" "$ALL" "2 4 8"; done
     ;;
   zs|knn)
-    side=$1 runs=$2 folds=$3
+    side=$1 runs=$2 folds=${3:-$ALL}
     for r in $runs; do
       $VLLM run_open.py --side "$side" --splits $(splits "$folds") --cond "$job" --run "$r"
     done
