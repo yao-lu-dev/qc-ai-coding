@@ -24,7 +24,7 @@ def main():
     a = ap.parse_args()
     from sentence_transformers import SentenceTransformer
     import torch
-    torch.set_num_threads(os.cpu_count() or 2)
+    torch.set_num_threads(int(os.environ.get("QC_THREADS", os.cpu_count() or 2)))
     m = SentenceTransformer(a.model, device="cpu", model_kwargs={"dtype": getattr(torch, a.dtype)})
     m.max_seq_length = a.max_len
     os.makedirs("data/emb", exist_ok=True)
