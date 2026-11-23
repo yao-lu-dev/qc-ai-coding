@@ -18,7 +18,7 @@ export PATH="/opt/homebrew/bin:/usr/local/bin:$PATH"
 _py() { python3 -c "$1"; }
 
 qc_pod_id() {     # newest pod with our name (any state), empty if none
-  runpodctl pod list 2>/dev/null | _py '
+  runpodctl pod list --all 2>/dev/null | _py '
 import json,sys
 ps=[p for p in json.load(sys.stdin) if p.get("name")=="'"$QC_NAME"'"]
 print(ps[-1]["id"] if ps else "")'
