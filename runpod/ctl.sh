@@ -35,7 +35,7 @@ case "$cmd" in
     echo "pulled runs/, logs/, adapter configs and train logs (adapter weights stay on the volume)"
     ;;
   guard)
-    need; qc_ssh "$ID" "mkdir -p $QC_REMOTE/logs; pgrep -f "[i]dle_guard.sh" >/dev/null && echo already running || (nohup bash $QC_REMOTE/remote/idle_guard.sh $QC_IDLE_MIN > $QC_REMOTE/logs/idle_guard.log 2>&1 & echo started)" ;;
+    need; qc_ssh "$ID" "bash $QC_REMOTE/remote/start_guard.sh $QC_IDLE_MIN" ;;
   stop)   need; runpodctl pod stop "$ID" >/dev/null && echo "stopped $ID" ;;
   delete) need; runpodctl pod delete "$ID" >/dev/null && echo "deleted $ID (network volume kept)" ;;
   cost)   runpodctl billing pods; runpodctl billing network-volume ;;
