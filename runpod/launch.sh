@@ -43,6 +43,6 @@ fi
 for i in $(seq 1 30); do qc_ssh "$ID" true 2>/dev/null && break; sleep 10; done
 qc_ssh "$ID" "mkdir -p $QC_REMOTE/logs && nvidia-smi --query-gpu=name,memory.total --format=csv,noheader && df -h /workspace | tail -1"
 # idle guard: stops the pod when none of our jobs has run for QC_IDLE_MIN minutes
-qc_ssh "$ID" "test -f $QC_REMOTE/remote/idle_guard.sh && (pgrep -f idle_guard.sh >/dev/null || nohup bash $QC_REMOTE/remote/idle_guard.sh $QC_IDLE_MIN > $QC_REMOTE/logs/idle_guard.log 2>&1 &) ; true"
+qc_ssh "$ID" "test -f $QC_REMOTE/remote/idle_guard.sh && (pgrep -f "[i]dle_guard.sh" >/dev/null || nohup bash $QC_REMOTE/remote/idle_guard.sh $QC_IDLE_MIN > $QC_REMOTE/logs/idle_guard.log 2>&1 &) ; true"
 read -r IP PORT < <(qc_ssh_target "$ID")
 echo "pod $ID ready:  ssh -i $QC_SSH_KEY -p $PORT root@$IP"
