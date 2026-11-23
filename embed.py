@@ -19,11 +19,13 @@ def main():
     ap.add_argument("--model", default="Qwen/Qwen3-Embedding-0.6B")
     ap.add_argument("--batch", type=int, default=16)
     ap.add_argument("--max_len", type=int, default=1024)
+    ap.add_argument("--dtype", default="float32", help="newer sentence-transformers default to the checkpoint's bf16; "
+                    "the Phase 1-2 embeddings were float32")
     a = ap.parse_args()
     from sentence_transformers import SentenceTransformer
     import torch
     torch.set_num_threads(os.cpu_count() or 2)
-    m = SentenceTransformer(a.model, device="cpu")
+    m = SentenceTransformer(a.model, device="cpu", model_kwargs={"dtype": getattr(torch, a.dtype)})
     m.max_seq_length = a.max_len
     os.makedirs("data/emb", exist_ok=True)
     slug = SLUGS.get(a.model, a.model.split("/")[-1].lower())
