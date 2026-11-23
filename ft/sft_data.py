@@ -8,8 +8,11 @@ same prompt.  Three prompt variants (only one goes into the paper; the others ar
   compact  same study context and task text, but the codebook is reduced to "[id] name" lines
            (~0.8k tokens instead of several k) -> 3-8x cheaper to train
   none     no codebook at all; the model learns the code ids from the training data only
+  named    no codebook in the prompt either, but the answer spells out the code before its id:
+           {"label": "<section> > <code name>", "code": "<id>"} -- the ids alone ("4.15") carry no meaning,
+           the names do, so the model can use what it already knows about the words
 
-The answer is always the JSON used everywhere else: {"code": "<id>"}.
+The answer is the JSON used everywhere else, {"code": "<id>"} (named: with a "label" field first).
 A segment with several consensus codes (~4.5%) becomes one training example per code.
 """
 import json
@@ -21,7 +24,7 @@ import codebook as cb          # noqa: E402
 import prompts as P            # noqa: E402
 from prep import DEV_FAMILIES  # noqa: E402
 
-VARIANTS = ("full", "compact", "none")
+VARIANTS = ("full", "compact", "none", "named")
 
 
 def compact_codebook(side):
@@ -43,13 +46,15 @@ def system_message(side, variant):
             P.STUDY, P.WHO[side], P.TASK,
             f"# Codebook ({side} interviews; code ids and names only)\n\n" + compact_codebook(side),
             P.OUTPUT])
-    if variant == "none":
+    if variant in ("none", "named"):
+        fmt = ('Answer with JSON only, in the form {"label": "<section> > <code name>", "code": "<code id>"}.'
+               if variant == "named" else 'Answer with JSON only, in the form {"code": "<code id>"}.')
         return "\n\n".join([
             "You are an experienced qualitative researcher coding interview transcripts.",
             P.STUDY, P.WHO[side],
             "Assign the single code from the study's codebook that best fits the segment. "
             "The interviewer's question that came right before the segment is shown for context.",
-            'Answer with JSON only, in the form {"code": "<code id>"}.'])
+            fmt])
     raise ValueError(variant)
 
 
@@ -59,7 +64,10 @@ def messages(u, side, variant, shots=None):
             {"role": "user", "content": P.user_message(u, shots=shots, codes=codes)}]
 
 
-def answer(code):
+def answer(code, side=None, variant=None):
+    if variant == "named":
+        c = {x[0]: x for x in cb.CODES[side]}[code]
+        return json.dumps({"label": f"{c[1]} > {c[2]}", "code": code})
     return json.dumps({"code": code})
 
 
@@ -94,5 +102,6 @@ def train_examples(train_units, side, variant):
     out = []
     for u in train_units:
         for g in u["gold"]:
-            out.append(dict(uid=u["uid"], family=u["family"], messages=messages(u, side, variant), target=answer(g)))
+            out.append(dict(uid=u["uid"], family=u["family"], messages=messages(u, side, variant),
+                            target=answer(g, side, variant)))
     return out

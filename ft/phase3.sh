@@ -31,6 +31,15 @@ case "$job" in
     $VLLM run_open.py --side child --splits fold:0 --cond ft --variant none --run 0 \
       --adapter-pattern "adapters/{side}__{split}__ft-none__s{run}"
     ;;
+  diag)             # 2026-11-23: why did the no-codebook adapter reach only 35%? seen-data check + two prompt variants
+    $VLLM run_open.py --side child --splits dev --cond ft --variant none --run 0 --allow-seen --tag=-seen \
+      --adapter-pattern "adapters/child__fold0__ft-none__s{run}"
+    for v in named compact; do
+      $TRAIN ft/train_qlora.py --side child --splits fold:0 --variant $v --seeds 0 --batch-size 8 --grad-accum 2
+      $VLLM run_open.py --side child --splits fold:0 --cond ft --variant $v --run 0 \
+        --adapter-pattern "adapters/{side}__{split}__ft-${v}__s{run}"
+    done
+    ;;
   train)            # train SIDE "SEEDS" "FOLDS" ["POOL_NS"]   (variant: none)
     side=$1 seeds=$2 folds=${3:-$ALL} pools=${4:-0}
     $TRAIN ft/train_qlora.py --side "$side" --splits $(splits "$folds") --variant none --seeds $seeds --pool-ns $pools

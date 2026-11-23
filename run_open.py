@@ -192,9 +192,12 @@ def main():
     ap.add_argument("--backend", default="vllm", choices=["vllm", "hf"])
     ap.add_argument("--hf-4bit", action="store_true", help="hf backend: load the bf16 base in 4-bit NF4 on the GPU")
     ap.add_argument("--tag", default="")
+    ap.add_argument("--allow-seen", action="store_true",
+                    help="diagnostics only: let an adapter code families it was trained on (always tag such runs)")
     a = ap.parse_args()
+    assert not a.allow_seen or a.tag, "--allow-seen runs must carry a --tag"
     a.mode = a.mode or ("nothink" if a.cond == "ft" else "think")
-    a.max_tokens = a.max_tokens or (16384 if a.mode == "think" else 64)
+    a.max_tokens = a.max_tokens or (16384 if a.mode == "think" else 96)
     a.template_kwargs = {"enable_thinking": a.mode == "think"}
     if a.mode == "think":
         a.template_kwargs["reasoning_effort"] = a.effort
@@ -216,7 +219,7 @@ def main():
         if adapter:
             assert os.path.exists(os.path.join(adapter, "adapter_config.json")), f"missing adapter {adapter}"
         jobs, fams, n_pool = build_jobs(a, side, split)
-        if adapter:   # the adapter must never have seen the families it is now asked to code
+        if adapter and not a.allow_seen:   # the adapter must never have seen the families it is now asked to code
             tl = json.load(open(os.path.join(adapter, "train_log.json")))
             leak = set(tl["train_families"]) & {j["u"]["family"] for j in jobs}
             assert not leak, f"adapter {adapter} was trained on test families {leak}"
