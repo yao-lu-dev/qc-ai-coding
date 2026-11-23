@@ -25,9 +25,9 @@ case "$cmd" in
   ssh)  need; qc_ssh "$ID" "$@" ;;
   push)
     need
-    tar czf - --exclude .git --exclude .runpod-local --exclude models --exclude runs --exclude 'runs_*' \
+    COPYFILE_DISABLE=1 tar --no-xattrs --no-mac-metadata -czf - --exclude .git --exclude '._*' --exclude .DS_Store --exclude .runpod-local --exclude models --exclude runs --exclude 'runs_*' \
         --exclude 'adapters*' --exclude cache --exclude logs --exclude __pycache__ --exclude data/raw --exclude '.venv*' . \
-      | qc_ssh "$ID" "mkdir -p $QC_REMOTE && tar xzf - -C $QC_REMOTE && echo pushed to $QC_REMOTE"
+      | qc_ssh "$ID" "mkdir -p $QC_REMOTE && tar --no-same-owner --warning=no-unknown-keyword -xzf - -C $QC_REMOTE && find $QC_REMOTE -name '._*' -delete && echo pushed to $QC_REMOTE"
     ;;
   pull)
     need
