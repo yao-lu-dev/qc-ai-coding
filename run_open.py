@@ -204,6 +204,9 @@ def main():
     os.makedirs("runs", exist_ok=True)
 
     engine = (VLLM if a.backend == "vllm" else HF)(a, lora=a.cond == "ft")
+    # Build every split first and generate them together in one call: the few very long reasoning traces
+    # then overlap with the rest instead of leaving the GPU idle at the end of each fold.
+    plan = []
     for split in a.splits:
         side = a.side
         name = f"{side}__{split.replace(':', '')}__{cond_name(a)}__{a.model_tag}__{mode_tag}__r{a.run}{a.tag}"
@@ -213,48 +216,68 @@ def main():
         if adapter:
             assert os.path.exists(os.path.join(adapter, "adapter_config.json")), f"missing adapter {adapter}"
         jobs, fams, n_pool = build_jobs(a, side, split)
+        plan.append(dict(split=split, name=name, adapter=adapter, jobs=jobs, fams=fams, n_pool=n_pool))
+    if not plan:
+        return
+    groups = {}                                   # one generate call per adapter (zs/knn: a single group)
+    for p in plan:
+        groups.setdefault(p["adapter"], []).append(p)
+    for adapter, ps in groups.items():
+        allj = [(p, i) for p in ps for i in range(len(p["jobs"]))]
         t0 = time.time()
-        seeds = [a.run * 1_000_003 + i for i in range(len(jobs))]
-        res = engine.generate([j["messages"] for j in jobs], adapter, seeds)
-        attempts = [1] * len(jobs)
+        seeds = [a.run * 1_000_003 + k for k in range(len(allj))]
+        res = engine.generate([p["jobs"][i]["messages"] for p, i in allj], adapter, seeds)
+        attempts = [1] * len(allj)
         for t in range(a.retries):
-            bad = [i for i, r in enumerate(res) if parse(r["text"], side)[0] is None]
+            bad = [k for k, r in enumerate(res) if parse(r["text"], a.side)[0] is None]
             if not bad:
                 break
-            again = engine.generate([jobs[i]["messages"] for i in bad], adapter,
-                                    [seeds[i] + 7919 * (t + 1) for i in bad])
-            for i, r in zip(bad, again):
-                for k in ("input_tokens", "output_tokens", "reasoning_tokens"):
-                    r[k] += res[i][k]                     # count the tokens of every attempt
-                res[i] = r; attempts[i] += 1
-        tot = dict(input=0, output=0, reasoning=0, parse_fail=0, incomplete=0, retried=sum(x > 1 for x in attempts))
-        with open(f"runs/{name}.jsonl", "w") as f:
-            for j, r, n_att in zip(jobs, res, attempts):
-                code, ans = parse(r["text"], side)
-                tot["input"] += r["input_tokens"]; tot["output"] += r["output_tokens"]
-                tot["reasoning"] += r["reasoning_tokens"]; tot["parse_fail"] += code is None
-                tot["incomplete"] += r["finish"] != "stop"
-                u = j["u"]
-                f.write(json.dumps(dict(uid=u["uid"], doc=u["doc"], gold=u["gold"], pred=code, reasoning=None,
-                                        answer_text=ans[:500], finish=r["finish"], attempts=n_att, shots=j["shots"],
-                                        model_version=a.model, adapter=adapter,
-                                        usage=dict(input_tokens=r["input_tokens"], output_tokens=r["output_tokens"],
-                                                   output_tokens_details=dict(reasoning_tokens=r["reasoning_tokens"]))),
-                                   ensure_ascii=False) + "\n")
+            again = engine.generate([allj[k][0]["jobs"][allj[k][1]]["messages"] for k in bad], adapter,
+                                    [seeds[k] + 7919 * (t + 1) for k in bad])
+            for k, r in zip(bad, again):
+                for key in ("input_tokens", "output_tokens", "reasoning_tokens"):
+                    r[key] += res[k][key]                 # count the tokens of every attempt
+                res[k] = r; attempts[k] += 1
         wall = round(time.time() - t0, 1)
-        meta = dict(name=name, side=side, split=split, cond=a.cond, cond_name=cond_name(a), variant=a.variant if a.cond == "ft" else None,
-                    k=a.k if a.cond == "knn" else None, retriever=a.retriever if a.cond == "knn" else None,
-                    model=a.model, model_tag=a.model_tag, adapter=adapter, mode=a.mode,
-                    effort=a.effort if a.mode == "think" else None, sampling=SAMPLING[a.mode], max_tokens=a.max_tokens,
-                    run=a.run, retries=a.retries, pool_families=fams, pool_size=n_pool, n=len(jobs), wall_s=wall,
-                    backend=a.backend, prompt_version=P.PROMPT_VERSION, codebook_version=cb.CODEBOOK_VERSION,
-                    totals=dict(cost=0.0, **tot))
-        json.dump(meta, open(f"runs/{name}.meta.json", "w"), indent=1)
-        n = max(1, len(jobs))
-        print(json.dumps(dict(name=name, n=len(jobs), wall_s=wall, avg_in=tot["input"] // n,
-                              avg_out=tot["output"] // n, avg_reason=tot["reasoning"] // n,
-                              parse_fail=tot["parse_fail"], incomplete=tot["incomplete"], retried=tot["retried"])),
-              flush=True)
+        n_all = len(allj)
+        for p in ps:
+            ks = [k for k, (pp, _) in enumerate(allj) if pp is p]
+            write_split(a, p, [res[k] for k in ks], [attempts[k] for k in ks],
+                        round(wall * len(ks) / n_all, 1), mode_tag, wall_total=wall, n_batch=n_all)
+
+
+def write_split(a, p, res, attempts, wall, mode_tag, wall_total, n_batch):
+    side, jobs = a.side, p["jobs"]
+    tot = dict(input=0, output=0, reasoning=0, parse_fail=0, incomplete=0, retried=sum(x > 1 for x in attempts))
+    with open(f"runs/{p['name']}.jsonl", "w") as f:
+        for j, r, n_att in zip(jobs, res, attempts):
+            code, ans = parse(r["text"], side)
+            tot["input"] += r["input_tokens"]; tot["output"] += r["output_tokens"]
+            tot["reasoning"] += r["reasoning_tokens"]; tot["parse_fail"] += code is None
+            tot["incomplete"] += r["finish"] != "stop"
+            u = j["u"]
+            f.write(json.dumps(dict(uid=u["uid"], doc=u["doc"], gold=u["gold"], pred=code, reasoning=None,
+                                    answer_text=ans[:500], finish=r["finish"], attempts=n_att, shots=j["shots"],
+                                    model_version=a.model, adapter=p["adapter"],
+                                    usage=dict(input_tokens=r["input_tokens"], output_tokens=r["output_tokens"],
+                                               output_tokens_details=dict(reasoning_tokens=r["reasoning_tokens"]))),
+                               ensure_ascii=False) + "\n")
+    meta = dict(name=p["name"], side=side, split=p["split"], cond=a.cond, cond_name=cond_name(a),
+                variant=a.variant if a.cond == "ft" else None,
+                k=a.k if a.cond == "knn" else None, retriever=a.retriever if a.cond == "knn" else None,
+                model=a.model, model_tag=a.model_tag, adapter=p["adapter"], mode=a.mode,
+                effort=a.effort if a.mode == "think" else None, sampling=SAMPLING[a.mode], max_tokens=a.max_tokens,
+                run=a.run, retries=a.retries, pool_families=p["fams"], pool_size=p["n_pool"], n=len(jobs),
+                wall_s=wall, wall_s_note="share of one batched generate call over all splits",
+                batch_wall_s=wall_total, batch_n=n_batch,
+                backend=a.backend, prompt_version=P.PROMPT_VERSION, codebook_version=cb.CODEBOOK_VERSION,
+                totals=dict(cost=0.0, **tot))
+    json.dump(meta, open(f"runs/{p['name']}.meta.json", "w"), indent=1)
+    n = max(1, len(jobs))
+    print(json.dumps(dict(name=p["name"], n=len(jobs), batch_wall_s=wall_total, avg_in=tot["input"] // n,
+                          avg_out=tot["output"] // n, avg_reason=tot["reasoning"] // n,
+                          parse_fail=tot["parse_fail"], incomplete=tot["incomplete"], retried=tot["retried"])),
+          flush=True)
 
 
 if __name__ == "__main__":
