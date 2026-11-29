@@ -7,7 +7,10 @@
 #   pilot                         fold 0 child: train once (measures tokens/s), predict
 #   train  SIDE "SEEDS" ["FOLDS"] ["POOL_NS"]      QLoRA adapters (no codebook in the prompt), e.g. train child "0 1 2"
 #   ft     SIDE "SEEDS" ["FOLDS"] ["POOL_NS"]      predictions with those adapters (vLLM, no thinking)
-#   main / de                                       condition 4 main result (3 seeds) / data efficiency (2, 4, 8 families)
+#   main / de                                       (superseded 2026-11-29) 5-fold version / data efficiency
+#   holdout ["SEEDS"] ["SIDES"]                     condition 4 main run (decided 2026-11-29): full codebook minus the
+#                                                   example source tags, train on 16 families, predict folds 3+4.
+#                                                   Per seed, per side: train -> predict, so child results come first.
 #   zs     SIDE "RUNS" "FOLDS"                     condition 5: Qwen zero-shot, default thinking
 #   knn    SIDE "RUNS" "FOLDS"                     condition 2 with Qwen (needs data/emb/qwen3-emb-0.6b_<side>.npz)
 set -euo pipefail
@@ -59,6 +62,16 @@ case "$job" in
   de)               # data efficiency: 2 / 4 / 8 training families, seed 0
     for side in child parent; do bash "$0" train "$side" "0" "$ALL" "2 4 8"; done
     for side in child parent; do bash "$0" ft "$side" "0" "$ALL" "2 4 8"; done
+    ;;
+  holdout)          # holdout "0" ; holdout "1" ; holdout "0" child
+    seeds=${1:-0} sides=${2:-"child parent"}
+    for s in $seeds; do for side in $sides; do
+      # ~6-10k tokens per example: 2 per micro-batch x 8 accumulation steps = effective batch 16 as before
+      $TRAIN ft/train_qlora.py --side "$side" --splits holdout --variant full-nosrc --seeds "$s" \
+        --batch-size 2 --grad-accum 8 --max-len 12288
+      $VLLM run_open.py --side "$side" --splits fold:3 fold:4 --cond ft --variant full-nosrc --run "$s" \
+        --adapter-pattern "adapters/{side}__holdout__ft-full-nosrc__s{run}"
+    done; done
     ;;
   zs|knn)
     side=$1 runs=$2 folds=${3:-$ALL}

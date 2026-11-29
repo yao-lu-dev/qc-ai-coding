@@ -8,6 +8,9 @@ open model (retrieval-augmented few-shot) and condition 4 (fine-tuned LoRA adapt
   # condition 4: one adapter per fold (and per seed = run index)
   python run_open.py --side child --splits fold:0 fold:1 --cond ft --variant compact --run 0 \
       --adapter-pattern "adapters/{side}__{split}__ft-compact__s{run}"
+  # condition 4, main run: one adapter trained on 16 families (split 'holdout'), written per test fold
+  python run_open.py --side child --splits fold:3 fold:4 --cond ft --variant full-nosrc --run 0 \
+      --adapter-pattern "adapters/{side}__holdout__ft-full-nosrc__s{run}"
 
 Backends: vllm (GPU, the real runs) | hf (transformers generate; CPU smoke tests only).
 Output files have the same layout as run_openai.py, so evaluate.py / summarize.py / compare.py work unchanged:
@@ -219,11 +222,18 @@ def main():
         if adapter:
             assert os.path.exists(os.path.join(adapter, "adapter_config.json")), f"missing adapter {adapter}"
         jobs, fams, n_pool = build_jobs(a, side, split)
-        if adapter and not a.allow_seen:   # the adapter must never have seen the families it is now asked to code
+        ad_fams = None
+        if adapter:
             tl = json.load(open(os.path.join(adapter, "train_log.json")))
-            leak = set(tl["train_families"]) & {j["u"]["family"] for j in jobs}
-            assert not leak, f"adapter {adapter} was trained on test families {leak}"
-        plan.append(dict(split=split, name=name, adapter=adapter, jobs=jobs, fams=fams, n_pool=n_pool))
+            # the training data of a fine-tuned run is the adapter's, not this split's complement
+            # (holdout adapters are trained on 16 families and code folds 3 and 4 separately)
+            ad_fams, n_pool = tl["train_families"], tl["n_train_segments"]
+            assert tl["variant"] == a.variant, f"adapter trained with prompt variant {tl['variant']}, not {a.variant}"
+            if not a.allow_seen:   # the adapter must never have seen the families it is now asked to code
+                leak = set(ad_fams) & {j["u"]["family"] for j in jobs}
+                assert not leak, f"adapter {adapter} was trained on test families {leak}"
+        plan.append(dict(split=split, name=name, adapter=adapter, jobs=jobs, fams=fams, n_pool=n_pool,
+                         ad_fams=ad_fams))
     if not plan:
         return
     groups = {}                                   # one generate call per adapter (zs/knn: a single group)
@@ -274,7 +284,8 @@ def write_split(a, p, res, attempts, wall, mode_tag, wall_total, n_batch):
                 k=a.k if a.cond == "knn" else None, retriever=a.retriever if a.cond == "knn" else None,
                 model=a.model, model_tag=a.model_tag, adapter=p["adapter"], mode=a.mode,
                 effort=a.effort if a.mode == "think" else None, sampling=SAMPLING[a.mode], max_tokens=a.max_tokens,
-                run=a.run, retries=a.retries, pool_families=p["fams"], pool_size=p["n_pool"], n=len(jobs),
+                run=a.run, retries=a.retries, pool_families=p["fams"], pool_size=p["n_pool"],
+                adapter_train_families=p["ad_fams"], n=len(jobs),
                 wall_s=wall, wall_s_note="share of one batched generate call over all splits",
                 batch_wall_s=wall_total, batch_n=n_batch,
                 backend=a.backend, prompt_version=P.PROMPT_VERSION, codebook_version=cb.CODEBOOK_VERSION,

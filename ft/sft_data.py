@@ -5,6 +5,10 @@ same prompt.  Three prompt variants (only one goes into the paper; the others ar
 
   full     developer message identical to the zero-shot prompt (study context + full codebook
            with definitions and examples) -> condition 4 differs from condition 5 only in the weights
+  full-nosrc  the same, minus the source tag after each codebook example quote, e.g.
+           "[F024C, male, 15 yrs old]" (family id, sex, age; ~1.6k tokens child / ~0.5k parent that say
+           nothing about the codes).  Everything else is the zero-shot prompt word for word.
+           (Main condition-4 run, 2026-11-29: train on 16 families, test on folds 3+4.)
   compact  same study context and task text, but the codebook is reduced to "[id] name" lines
            (~0.8k tokens instead of several k) -> 3-8x cheaper to train
   none     no codebook at all; the model learns the code ids from the training data only
@@ -17,6 +21,7 @@ A segment with several consensus codes (~4.5%) becomes one training example per 
 """
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -24,7 +29,21 @@ import codebook as cb          # noqa: E402
 import prompts as P            # noqa: E402
 from prep import DEV_FAMILIES  # noqa: E402
 
-VARIANTS = ("full", "compact", "none", "named")
+VARIANTS = ("full", "full-nosrc", "compact", "none", "named")
+
+# Source tag after a codebook example quote: "[F024C, male, 15 yrs old]", "[F010P, mother]".
+# Bracketed transcript notes such as "[crying]" or "[friends]" are content and stay.
+SRC_TAG = re.compile(r"[ \t]*\[F\d{3}[CP](?:,[^\]]*)?\]")
+
+# Single train/test split for the main condition-4 run: test = the families of folds 3 and 4
+# (F001 F011 F026 / F004 F029 F032), train = the other 16 coded families (incl. the 4 codebook-example
+# families).  Predictions are still written per fold (fold3 / fold4) so they pair with the GPT and
+# Qwen runs on exactly the same segments.
+HOLDOUT_FOLDS = (3, 4)
+
+
+def strip_source_tags(text):
+    return SRC_TAG.sub("", text)
 
 
 def compact_codebook(side):
@@ -40,6 +59,8 @@ def compact_codebook(side):
 def system_message(side, variant):
     if variant == "full":
         return P.developer_message(side)
+    if variant == "full-nosrc":
+        return strip_source_tags(P.developer_message(side))
     if variant == "compact":
         return "\n\n".join([
             "You are an experienced qualitative researcher coding interview transcripts.",
@@ -77,13 +98,15 @@ def load_units(side):
 
 
 def split_units(units, split, pool_n=0, pool_draw=0):
-    """Returns (test, train). split = 'dev' | 'fold:N'.  pool_n>0: train only on the first N
+    """Returns (test, train, pool families). split = 'dev' | 'fold:N' | 'holdout' (folds 3+4).  pool_n>0: train only on the first N
     training families of the saved data-efficiency draw (results/data_efficiency_draws.json)."""
     folds = json.load(open("data/folds.json"))["folds"]
     if split == "dev":
         test_f = set(DEV_FAMILIES)
     elif split.startswith("fold:"):
         test_f = set(folds[int(split.split(":")[1])])
+    elif split == "holdout":
+        test_f = {f for i in HOLDOUT_FOLDS for f in folds[i]}
     else:
         raise ValueError(split)
     test = [u for u in units if u["family"] in test_f]
