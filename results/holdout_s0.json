@@ -1,0 +1,100 @@
+[
+ {
+  "side": "child",
+  "seed": 0,
+  "n": 294,
+  "n_docs": 6,
+  "ft_agreement": 0.717687074829932,
+  "parse_fail": 0,
+  "retried": 0,
+  "vs": {
+   "GPT-6.1 zero-shot": {
+    "agreement": 0.7120181405895691,
+    "diff_pooled": 0.005668934240362855,
+    "per_doc_mean_diff": 0.005514766775819209,
+    "better": 4,
+    "worse": 2,
+    "p_signflip": 0.68595
+   },
+   "GPT-6.1 few-shot": {
+    "agreement": 0.7199546485260772,
+    "diff_pooled": -0.0022675736961451642,
+    "per_doc_mean_diff": -0.004900500016779108,
+    "better": 2,
+    "worse": 3,
+    "p_signflip": 0.7475
+   },
+   "Qwen zero-shot": {
+    "agreement": 0.6938775510204082,
+    "diff_pooled": 0.023809523809523836,
+    "per_doc_mean_diff": 0.018484618218660764,
+    "better": 2,
+    "worse": 1,
+    "p_signflip": 0.5014,
+    "ft_only_right": 20,
+    "other_only_right": 13,
+    "p_mcnemar": 0.296206368599087
+   },
+   "Qwen few-shot": {
+    "agreement": 0.7210884353741497,
+    "diff_pooled": -0.003401360544217691,
+    "per_doc_mean_diff": -0.002543468621819848,
+    "better": 3,
+    "worse": 3,
+    "p_signflip": 0.9052,
+    "ft_only_right": 18,
+    "other_only_right": 19,
+    "p_mcnemar": 1.0
+   }
+  }
+ },
+ {
+  "side": "parent",
+  "seed": 0,
+  "n": 473,
+  "n_docs": 6,
+  "ft_agreement": 0.678646934460888,
+  "parse_fail": 0,
+  "retried": 0,
+  "vs": {
+   "GPT-6.1 zero-shot": {
+    "agreement": 0.6842847075405214,
+    "diff_pooled": -0.0056377730796334236,
+    "per_doc_mean_diff": 0.003579840468154812,
+    "better": 2,
+    "worse": 3,
+    "p_signflip": 0.9409
+   },
+   "GPT-6.1 few-shot": {
+    "agreement": 0.7089499647639183,
+    "diff_pooled": -0.030303030303030276,
+    "per_doc_mean_diff": -0.02030853828431145,
+    "better": 1,
+    "worse": 5,
+    "p_signflip": 0.4679
+   },
+   "Qwen zero-shot": {
+    "agreement": 0.6723044397463002,
+    "diff_pooled": 0.00634249471458781,
+    "per_doc_mean_diff": 0.010232696854044246,
+    "better": 4,
+    "worse": 2,
+    "p_signflip": 0.50175,
+    "ft_only_right": 45,
+    "other_only_right": 42,
+    "p_mcnemar": 0.8303730096857538
+   },
+   "Qwen few-shot": {
+    "agreement": 0.6723044397463002,
+    "diff_pooled": 0.00634249471458781,
+    "per_doc_mean_diff": 0.015204983898230773,
+    "better": 3,
+    "worse": 3,
+    "p_signflip": 0.4691,
+    "ft_only_right": 43,
+    "other_only_right": 40,
+    "p_mcnemar": 0.8264047244491933
+   }
+  }
+ }
+]
