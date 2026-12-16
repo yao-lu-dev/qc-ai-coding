@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img">
+<rect x="0.5" y="0.5" width="899" height="429" rx="10" fill="#ffffff" stroke="#e3e3e3"/>
+<text x="24.0" y="34.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">How many interviews must be hand-coded first?</text>
+<text x="24.0" y="56.0" font-size="12" fill="#666666" text-anchor="start" font-weight="normal">Agreement as the pool of already-coded families grows (same families for both methods). Dashed line: AI with the codebook only, no coded examples.</text>
+<text x="70.0" y="114.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">Child interviews</text>
+<line x1="70" y1="350.0" x2="400" y2="350.0" stroke="#ececec"/>
+<text x="62.0" y="354.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">30%</text>
+<line x1="70" y1="306.0" x2="400" y2="306.0" stroke="#ececec"/>
+<text x="62.0" y="310.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">40%</text>
+<line x1="70" y1="262.0" x2="400" y2="262.0" stroke="#ececec"/>
+<text x="62.0" y="266.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">50%</text>
+<line x1="70" y1="218.0" x2="400" y2="218.0" stroke="#ececec"/>
+<text x="62.0" y="222.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">60%</text>
+<line x1="70" y1="174.0" x2="400" y2="174.0" stroke="#ececec"/>
+<text x="62.0" y="178.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">70%</text>
+<line x1="70" y1="130.0" x2="400" y2="130.0" stroke="#ececec"/>
+<text x="62.0" y="134.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">80%</text>
+<text x="80.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">2</text>
+<text x="157.5" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">4</text>
+<text x="235.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">8</text>
+<text x="312.5" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">16</text>
+<text x="390.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">all (18–19)</text>
+<text x="235.0" y="386.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">hand-coded families available</text>
+<line x1="70" y1="160.5" x2="400" y2="160.5" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polyline points="80.0,265.1 157.5,242.5 235.0,212.0 312.5,193.2 390.0,194.1" fill="none" stroke="#a3a3a3" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="80.0" cy="265.1" r="4.5" fill="#a3a3a3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="157.5" cy="242.5" r="4.5" fill="#a3a3a3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="235.0" cy="212.0" r="4.5" fill="#a3a3a3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="312.5" cy="193.2" r="4.5" fill="#a3a3a3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="390.0" cy="194.1" r="4.5" fill="#a3a3a3" stroke="#ffffff" stroke-width="2"/>
+<polyline points="80.0,157.0 157.5,154.7 235.0,153.3 312.5,153.3 390.0,157.0" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="80.0" cy="157.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="157.5" cy="154.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="235.0" cy="153.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="312.5" cy="153.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="390.0" cy="157.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="80.0" y="147.0" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="normal">74%</text>
+<text x="80.0" y="285.1" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="normal">49%</text>
+<text x="390.0" y="214.1" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="normal">65%</text>
+<text x="510.0" y="114.0" font-size="12.5" fill="#191919" text-anchor="start" font-weight="600">Parent interviews</text>
+<line x1="510" y1="350.0" x2="840" y2="350.0" stroke="#ececec"/>
+<text x="502.0" y="354.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">30%</text>
+<line x1="510" y1="306.0" x2="840" y2="306.0" stroke="#ececec"/>
+<text x="502.0" y="310.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">40%</text>
+<line x1="510" y1="262.0" x2="840" y2="262.0" stroke="#ececec"/>
+<text x="502.0" y="266.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">50%</text>
+<line x1="510" y1="218.0" x2="840" y2="218.0" stroke="#ececec"/>
+<text x="502.0" y="222.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">60%</text>
+<line x1="510" y1="174.0" x2="840" y2="174.0" stroke="#ececec"/>
+<text x="502.0" y="178.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">70%</text>
+<line x1="510" y1="130.0" x2="840" y2="130.0" stroke="#ececec"/>
+<text x="502.0" y="134.0" font-size="11" fill="#666666" text-anchor="end" font-weight="normal">80%</text>
+<text x="520.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">2</text>
+<text x="597.5" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">4</text>
+<text x="675.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">8</text>
+<text x="752.5" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">16</text>
+<text x="830.0" y="368.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">all (18–19)</text>
+<text x="675.0" y="386.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="normal">hand-coded families available</text>
+<line x1="510" y1="181.5" x2="840" y2="181.5" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<polyline points="520.0,311.2 597.5,273.9 675.0,241.6 752.5,222.3 830.0,218.5" fill="none" stroke="#a3a3a3" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="520.0" cy="311.2" r="4.5" fill="#a3a3a3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="597.5" cy="273.9" r="4.5" fill="#a3a3a3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="675.0" cy="241.6" r="4.5" fill="#a3a3a3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="752.5" cy="222.3" r="4.5" fill="#a3a3a3" stroke="#ffffff" stroke-width="2"/>
+<circle cx="830.0" cy="218.5" r="4.5" fill="#a3a3a3" stroke="#ffffff" stroke-width="2"/>
+<polyline points="520.0,171.4 597.5,171.7 675.0,167.9 752.5,169.2 830.0,169.5" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="520.0" cy="171.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="597.5" cy="171.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="675.0" cy="167.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="752.5" cy="169.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="830.0" cy="169.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="520.0" y="161.4" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="normal">71%</text>
+<text x="520.0" y="331.2" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="normal">39%</text>
+<text x="830.0" y="238.5" font-size="11.5" fill="#191919" text-anchor="middle" font-weight="normal">60%</text>
+<line x1="24" y1="76" x2="42" y2="76" stroke="#257de0" stroke-width="2"/><circle cx="33" cy="76" r="4" fill="#257de0"/>
+<text x="48.0" y="80.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">GPT-6.1 + retrieved examples</text>
+<line x1="253.20000000000002" y1="76" x2="271.20000000000005" y2="76" stroke="#a3a3a3" stroke-width="2"/><circle cx="262.20000000000005" cy="76" r="4" fill="#a3a3a3"/>
+<text x="277.2" y="80.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">Embeddings + classifier (no LLM)</text>
+<line x1="508.0" y1="76" x2="526.0" y2="76" stroke="#8a8a8a" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="532.0" y="80.5" font-size="12" fill="#191919" text-anchor="start" font-weight="normal">GPT-6.1, codebook only</text>
+<text x="24.0" y="414.0" font-size="11" fill="#666666" text-anchor="start" font-weight="normal">One family = one child and one parent interview. Source: results/phase2_curve_all.json</text>
+</svg>
